@@ -1,0 +1,14 @@
+---
+const { name, slug, shortLine, icon } = Astro.props;
+const icons: Record<string, string> = {
+  tank: 'M4 10a8 8 0 0 1 16 0v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM9 6h6M12 2v4',
+  excavator: 'M3 17h10M5 17v-4h6l2-5 5 3-3 6M17 11l3 6',
+  field: 'M3 20c3-6 6-9 9-9s6 3 9 9M12 11V4M8 8l4-4 4 4',
+};
+---
+<a href={`/services/${slug}`} class="service-card block p-6 rounded-r hover:bg-line transition-colors h-full">
+  <svg class="w-10 h-10 text-accent mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[icon] ?? icons.field} /></svg>
+  <h3 class="text-2xl mb-2">{name}</h3>
+  <p class="text-chrome">{shortLine}</p>
+  <span class="inline-block mt-4 text-accent font-semibold">See details &rarr;</span>
+</a>

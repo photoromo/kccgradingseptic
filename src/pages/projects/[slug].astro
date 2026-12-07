@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import { PHONE_DISPLAY, PHONE_TEL, countySlug } from '../../lib/site';
+import { getProjects, img } from '../../lib/sanity';
+export async function getStaticPaths() { return (await getProjects()).map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const cover = p.coverImg ? img(p.coverImg, 1400, 900) : p.cover || '/images/job-placeholder.svg';
+const gallery = (p.galleryImgs || p.gallery || []).map((g: any) => ({ url: g.url || img(g, 1000, 750), thumb: g.url || img(g, 600, 450), caption: g.caption || '', tag: g.tag }));
+---
+<Base title={`${p.title} | ${p.county} County, GA | KCC Grading and Septic`} description={`${p.title} in ${p.county} County, Georgia by KCC Grading and Septic.`} ogImage={cover.startsWith('http') ? cover : undefined}>
+  <article class="max-w-5xl mx-auto px-4 py-12">
+    <p><a href="/projects" class="text-accent font-semibold">&larr; All projects</a></p>
+    <h1 class="text-4xl md:text-5xl mt-3 section-heading">{p.title}</h1>
+    <p class="mt-5 text-chrome"><a class="underline" href={`/service-area/${countySlug(p.county)}`}>{p.county} County, GA</a> · {new Date(p.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</p>
+    <img src={cover} alt={`${p.title}, ${p.county} County, GA`} width="1400" height="900" fetchpriority="high" class="w-full mt-6 rounded aspect-[3/2] object-cover" />
+    <p class="mt-6 text-lg text-chrome max-w-3xl">{p.story}</p>
+    {gallery.length > 0 && <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-8">{gallery.map((g: any) => (
+      <figure><a href={g.url} class="lightbox block"><img src={g.thumb} alt={g.caption || p.title} width="600" height="450" loading="lazy" class="w-full aspect-[4/3] object-cover rounded" /></a>
+      {(g.caption || g.tag) && <figcaption class="text-sm text-chrome mt-1">{g.tag && <strong class="text-accent">{g.tag}: </strong>}{g.caption}</figcaption>}</figure>))}</div>}
+    <div class="mt-10 flex flex-col sm:flex-row gap-3"><Button href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</Button><Button href="/contact#estimate" variant="secondary">Get a free estimate</Button></div>
+  </article>
+  <dialog id="lb" class="bg-black p-0 max-w-[96vw] max-h-[96vh] backdrop:bg-black/80"><img id="lb-img" alt="" class="max-w-[96vw] max-h-[90vh]" /><form method="dialog"><button class="btn btn-primary w-full rounded-none">Close</button></form></dialog>
+  <script>
+    const d = document.getElementById('lb') as HTMLDialogElement, i = document.getElementById('lb-img') as HTMLImageElement;
+    document.querySelectorAll<HTMLAnchorElement>('a.lightbox').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); i.src = a.href; d.showModal(); }));
+  </script>
+</Base>

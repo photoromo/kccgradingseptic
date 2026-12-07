@@ -1,0 +1,8 @@
+---
+const items = ['Licensed and insured', 'State certified septic installer', '20+ years experience', 'Free estimates'];
+---
+<section class="bg-charcoal border-y border-line" aria-label="Why choose KCC">
+  <ul class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-2 md:flex md:justify-between gap-x-4 gap-y-2 text-sm md:text-base font-semibold text-chrome">
+    {items.map((i) => <li class="flex items-center gap-2"><span class="text-accent" aria-hidden="true">&#9632;</span>{i}</li>)}
+  </ul>
+</section>

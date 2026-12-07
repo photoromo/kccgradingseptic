@@ -1,0 +1,14 @@
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+
+// Set SITE_URL in CI once the domain is attached. Until then the workers.dev preview is used.
+const site = process.env.SITE_URL || 'https://kcc-site.workers.dev';
+
+export default defineConfig({
+  site,
+  output: 'static',
+  integrations: [sitemap({ filter: (p) => !p.includes('/thank-you') })],
+  vite: { plugins: [tailwindcss()] },
+  build: { inlineStylesheets: 'auto' },
+});

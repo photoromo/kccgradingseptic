@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import { PHONE_DISPLAY, PHONE_TEL, BUSINESS } from '../../lib/site';
+import { getCounties, getProjects, getServices } from '../../lib/sanity';
+export async function getStaticPaths() {
+  const [counties, projects, services] = await Promise.all([getCounties(), getProjects(), getServices()]);
+  return counties.map((c) => ({ params: { slug: c.slug }, props: { c, services, projects: projects.filter((p) => p.county === c.name).slice(0, 6) } }));
+}
+const { c, projects, services } = Astro.props;
+const jsonLd = [{ '@context': 'https://schema.org', '@type': ['LocalBusiness', 'GeneralContractor'], name: BUSINESS, telephone: '+1-706-391-5814', areaServed: { '@type': 'AdministrativeArea', name: `${c.name} County, Georgia` } }];
+---
+<Base title={`Septic and Grading in ${c.name} County, GA | KCC Grading and Septic`} description={`Septic installation, land clearing and grading in ${c.name} County, Georgia. Free estimates. Call ${PHONE_DISPLAY}.`} jsonLd={jsonLd}>
+  <section class="bg-charcoal py-14"><div class="max-w-4xl mx-auto px-4">
+    <h1 class="text-4xl md:text-5xl section-heading">Septic and grading in {c.name} County, GA</h1>
+    <p class="mt-6 text-lg text-chrome">{c.intro}</p>
+    {c.towns?.length > 0 && <p class="mt-4"><strong>Towns we serve:</strong> <span class="text-chrome">{c.towns.join(', ')}</span></p>}
+    <div class="mt-6 flex flex-col sm:flex-row gap-3"><Button href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</Button><Button href="#estimate" variant="secondary">Get a free estimate</Button></div>
+  </div></section>
+  <section class="max-w-6xl mx-auto px-4 py-12"><SectionHeading title={`Services in ${c.name} County`} />
+    <div class="grid md:grid-cols-3 gap-5 mt-6">{services.map((s: any) => <a href={`/services/${s.slug}`} class="service-card p-5 block"><h3 class="text-xl">{s.name}</h3><p class="text-chrome mt-1">{s.shortLine}</p></a>)}</div></section>
+  {projects.length > 0 && <section class="bg-charcoal py-12"><div class="max-w-6xl mx-auto px-4"><SectionHeading title={`Recent work in ${c.name} County`} /><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">{projects.map((p: any) => <ProjectCard project={p} />)}</div></div></section>}
+  <section class="max-w-3xl mx-auto px-4 py-12" id="estimate"><SectionHeading title="Free estimate" /><div class="mt-6"><EstimateForm id="county-estimate" /></div></section>
+</Base>

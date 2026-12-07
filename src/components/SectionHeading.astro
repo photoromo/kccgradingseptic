@@ -1,0 +1,4 @@
+---
+const { title, center = false, as: Tag = 'h2', class: cls = '' } = Astro.props;
+---
+<Tag class={`section-heading ${center ? 'center text-center' : ''} text-3xl md:text-4xl ${cls}`}>{title}</Tag>

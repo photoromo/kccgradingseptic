@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import { PHONE_DISPLAY, PHONE_TEL, EMAIL } from '../lib/site';
+import { getSettings } from '../lib/sanity';
+const s = await getSettings();
+---
+<Base title="Contact and Free Estimate | KCC Grading and Septic" description="Request a free estimate for septic, grading and land clearing in North Georgia.">
+  <section class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-5 gap-10">
+    <div class="md:col-span-2">
+      <SectionHeading title="Contact" as="h1" />
+      <p class="mt-6"><a href={`tel:${PHONE_TEL}`} class="font-display text-4xl text-accent">{PHONE_DISPLAY}</a></p>
+      <p class="mt-2"><a href={`mailto:${EMAIL}`} class="underline text-chrome">{EMAIL}</a></p>
+      <p class="mt-4 text-chrome">{s.hours}</p>
+      <p class="mt-4 text-chrome">Serving Stephens, Franklin, Hart, Elbert, Habersham, Rabun, Hall, Banks, Jackson, White and Lumpkin counties.</p>
+    </div>
+    <div class="md:col-span-3" id="estimate"><h2 class="text-2xl mb-4">Free estimate</h2><EstimateForm id="contact-estimate" /></div>
+  </section>
+</Base>

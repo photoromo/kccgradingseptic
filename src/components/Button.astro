@@ -1,0 +1,4 @@
+---
+const { href, variant = 'primary', class: cls = '', ...rest } = Astro.props;
+---
+<a href={href} class={`btn btn-${variant} ${cls}`} {...rest}><slot /></a>

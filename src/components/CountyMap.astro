@@ -1,0 +1,19 @@
+---
+import { countySlug } from '../lib/site';
+// Schematic tile map (not to scale): roughly mirrors the counties' positions in NE Georgia.
+const tiles: [string, number, number][] = [
+  ['Lumpkin',0,0],['White',1,0],['Habersham',2,0],['Rabun',3,0],
+  ['Hall',1,1],['Banks',2,1],['Stephens',3,1],
+  ['Jackson',2,2],['Franklin',3,2],['Hart',4,2],['Elbert',4,3],
+];
+const W = 150, H = 80, G = 6;
+---
+<svg viewBox="0 0 790 360" class="w-full max-w-3xl mx-auto" role="group" aria-label="Map of the 11 counties served">
+  {tiles.map(([n, c, r]) => (
+    <a href={`/service-area/${countySlug(n)}`} aria-label={`${n} County`}>
+      <rect x={c * (W + G)} y={r * (H + G)} width={W} height={H} rx="4" fill="#FFB300" class="hover:fill-[#FFC533]" />
+      <text x={c * (W + G) + W / 2} y={r * (H + G) + H / 2 + 6} text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="20" fill="#111" style="text-transform:uppercase">{n}</text>
+    </a>
+  ))}
+</svg>
+<p class="text-center text-sm text-chrome mt-2">Schematic map, not to scale.</p>

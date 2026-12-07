@@ -1,0 +1,30 @@
+{
+  "name": "kcc-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy",
+    "logos": "node scripts/trim-logos.mjs",
+    "studio": "cd studio && npm run dev"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "@fontsource/inter": "^5.2.0",
+    "@fontsource/oswald": "^5.2.0",
+    "@sanity/client": "^7.0.0",
+    "@sanity/image-url": "^1.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.14.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "sharp": "^0.34.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  }
+}

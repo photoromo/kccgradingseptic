@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { PHONE_DISPLAY, PHONE_TEL, SITE, BUSINESS } from '../../lib/site';
+import { getServices, getProjects } from '../../lib/sanity';
+export async function getStaticPaths() {
+  const [services, projects] = await Promise.all([getServices(), getProjects()]);
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s, projects: projects.filter((p) => p.services?.includes(s.slug)).slice(0, 6) } }));
+}
+const { s, projects } = Astro.props;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: s.name, provider: { '@type': 'LocalBusiness', name: BUSINESS, telephone: '+1-706-391-5814' }, areaServed: 'North Georgia', description: s.shortLine },
+  ...(s.faqs?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+];
+---
+<Base title={`${s.name} in North Georgia | KCC Grading and Septic`} description={s.shortLine} jsonLd={jsonLd}>
+  <section class="bg-charcoal py-14"><div class="max-w-4xl mx-auto px-4">
+    <h1 class="text-4xl md:text-5xl section-heading">{s.name}</h1>
+    <p class="mt-6 text-lg text-chrome">{s.longDescription}</p>
+    <div class="mt-6 flex flex-col sm:flex-row gap-3"><Button href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</Button><Button href="/contact#estimate" variant="secondary">Get a free estimate</Button></div>
+  </div></section>
+  <section class="max-w-4xl mx-auto px-4 py-12">
+    <SectionHeading title="What we do" />
+    <ul class="mt-6 grid sm:grid-cols-2 gap-3">{s.services.map((x: string) => <li class="service-card px-4 py-3">{x}</li>)}</ul>
+  </section>
+  {projects.length > 0 && <section class="bg-charcoal py-12"><div class="max-w-6xl mx-auto px-4"><SectionHeading title="Recent work" /><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">{projects.map((p: any) => <ProjectCard project={p} />)}</div></div></section>}
+  {s.faqs?.length > 0 && <section class="max-w-4xl mx-auto px-4 py-12"><SectionHeading title="Questions" />
+    <div class="mt-6 grid gap-3">{s.faqs.map((f: any) => <details class="bg-steel p-4 rounded"><summary class="font-semibold cursor-pointer">{f.q}</summary><p class="mt-2 text-chrome">{f.a}</p></details>)}</div></section>}
+</Base>

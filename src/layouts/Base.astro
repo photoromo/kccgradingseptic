@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { PHONE_DISPLAY, PHONE_TEL, EMAIL, BUSINESS, TAGLINE, SITE, countyNames, countySlug, localBusinessJsonLd } from '../lib/site';
+import { getSettings } from '../lib/sanity';
+const { title, description = 'State certified septic installation, land clearing and grading across North Georgia. Free estimates. Call 706-391-5814.', jsonLd = [], noindex = false, ogImage = '/images/logo-badge.svg' } = Astro.props;
+const settings = await getSettings();
+const canonical = new URL(Astro.url.pathname, SITE).href;
+const nav = [['Services', '/services/septic'], ['Projects', '/projects'], ['Service area', '/service-area/hall-county'], ['About', '/#about']];
+const schemas = [localBusinessJsonLd(settings), ...jsonLd];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0B0B0B" />
+  <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} /><meta property="og:image" content={new URL(ogImage, SITE).href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <slot name="head" />
+</head>
+<body class="has-mobile-bar">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-accent text-on-accent px-3 py-2">Skip to content</a>
+  <header class="sticky top-0 z-40 bg-black/95 border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 h-[68px] md:h-[76px] flex items-center justify-between gap-4">
+      <a href="/" aria-label={`${BUSINESS} home`}><img src="/images/logo-oval.svg" alt={BUSINESS} width="112" height="56" class="h-11 md:h-14 w-auto" /></a>
+      <nav class="hidden md:flex items-center gap-6 font-semibold" aria-label="Main">
+        {nav.map(([l, h]) => <a href={h} class="hover:text-accent">{l}</a>)}
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href={`tel:${PHONE_TEL}`} class="btn btn-primary !px-4 md:!px-5 text-lg" data-phone>{PHONE_DISPLAY}</a>
+        <button id="menu-btn" class="md:hidden btn btn-secondary !px-3" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-line bg-charcoal" aria-label="Mobile">
+      {nav.map(([l, h]) => <a href={h} class="block px-4 py-3 font-semibold border-b border-line">{l}</a>)}
+      <a href="/contact" class="block px-4 py-3 font-semibold text-accent">Free estimate</a>
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="bg-charcoal border-t border-line mt-0">
+    <div class="max-w-6xl mx-auto px-4 py-12 grid gap-8 md:grid-cols-3">
+      <div>
+        <img src="/images/logo-badge.svg" alt={BUSINESS} width="240" height="180" class="w-48 h-auto" loading="lazy" />
+        <p class="mt-3 text-chrome">{TAGLINE}</p>
+        <p class="mt-1 text-chrome font-semibold">Licensed and insured</p>
+      </div>
+      <div>
+        <h2 class="text-xl mb-3">Contact</h2>
+        <p><a href={`tel:${PHONE_TEL}`} class="font-display text-2xl text-accent">{PHONE_DISPLAY}</a></p>
+        <p class="mt-1"><a href={`mailto:${EMAIL}`} class="text-chrome underline">{EMAIL}</a></p>
+        {settings.facebook && <p class="mt-1"><a href={settings.facebook} rel="noopener" class="text-chrome underline">Facebook</a></p>}
+        <p class="mt-4 text-chrome text-sm">{settings.hours}</p>
+      </div>
+      <div>
+        <h2 class="text-xl mb-3">Service area</h2>
+        <ul class="grid grid-cols-2 gap-x-4 text-chrome">
+          {countyNames.map((n) => <li><a href={`/service-area/${countySlug(n)}`} class="hover:text-accent">{n}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-line text-center text-sm text-chrome py-4 px-4">
+      &copy; {new Date().getFullYear()} {BUSINESS}. <a href="/privacy" class="underline">Privacy</a> · <a href="/terms" class="underline">Terms</a>
+    </div>
+  </footer>
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-black border-t border-line grid grid-cols-2 gap-2 p-2" role="navigation" aria-label="Quick contact">
+    <a href={`tel:${PHONE_TEL}`} class="btn btn-primary">Call</a>
+    <a href="/contact#estimate" class="btn btn-secondary">Free estimate</a>
+  </div>
+  <script>
+    const b = document.getElementById('menu-btn'), m = document.getElementById('mobile-menu');
+    b?.addEventListener('click', () => { const o = m!.classList.toggle('hidden'); b.setAttribute('aria-expanded', String(!o)); });
+  </script>
+</body>
+</html>

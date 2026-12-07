@@ -1,0 +1,54 @@
+import { createClient } from '@sanity/client';
+import imageUrlBuilder from '@sanity/image-url';
+import * as seed from '../data/seed';
+import type { County, ServiceGroup, Project, Review } from '../data/seed';
+
+const projectId = import.meta.env.SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID;
+const dataset = import.meta.env.SANITY_DATASET || process.env.SANITY_DATASET || 'production';
+
+export const hasSanity = Boolean(projectId && projectId !== 'REPLACE_ME');
+const client = hasSanity ? createClient({ projectId, dataset, apiVersion: '2025-01-01', useCdn: false }) : null;
+const builder = hasSanity ? imageUrlBuilder({ projectId: projectId!, dataset }) : null;
+
+/** Build a responsive Sanity CDN URL (hotspot aware, auto WebP/AVIF). */
+export function img(src: any, w = 800, h?: number): string | null {
+  if (!src) return null;
+  if (typeof src === 'string') return src;
+  if (!builder) return null;
+  let b = builder.image(src).width(w).auto('format').quality(75);
+  if (h) b = b.height(h).fit('crop');
+  return b.url();
+}
+export function imgSet(src: any, widths = [480, 800, 1200, 1600], h?: (w: number) => number) {
+  if (!src) return null;
+  if (typeof src === 'string') return { src, srcset: '' };
+  return {
+    src: img(src, 800, h?.(800))!,
+    srcset: widths.map((w) => `${img(src, w, h?.(w))} ${w}w`).join(', '),
+  };
+}
+
+const q = async <T>(query: string, fallback: T): Promise<T> => (client ? ((await client.fetch(query)) ?? fallback) : fallback);
+
+export async function getSettings() {
+  const s: any = await q(`*[_type=="siteSettings"][0]`, null);
+  if (!s) return seed.siteSettings;
+  return { ...seed.siteSettings, ...Object.fromEntries(Object.entries(s).filter(([, v]) => v != null && v !== '')), heroImage: s.heroImage ?? null, aboutImage: s.aboutImage ?? null };
+}
+export async function getServices(): Promise<(ServiceGroup & { photos?: any[] })[]> {
+  const r: any[] = await q(`*[_type=="serviceGroup"]|order(order asc){name,"slug":slug.current,icon,shortLine,longDescription,services,photos,faqs}`, []);
+  return r.length ? r : seed.serviceGroups;
+}
+export async function getCounties(): Promise<(County & { featured?: Project[] })[]> {
+  const r: any[] = await q(`*[_type=="county"]|order(name asc){name,"slug":slug.current,intro,"towns":towns}`, []);
+  return r.length ? r : seed.counties;
+}
+export async function getProjects(): Promise<(Project & { coverImg?: any; galleryImgs?: any[] })[]> {
+  if (!client) return seed.projects;
+  const r: any[] = await client.fetch(`*[_type=="project"]|order(date desc){title,"slug":slug.current,date,"county":county->name,"services":services[]->slug.current,"story":story,featured,"coverImg":cover,"galleryImgs":gallery[]{...,caption,tag}}`);
+  return r.length ? r : seed.projects;
+}
+export async function getReviews(): Promise<Review[]> {
+  const r: any[] = await q(`*[_type=="review" && status=="Showing"]|order(pinned desc, date desc){"id":googleId,"author":authorName,"photo":authorPhotoUrl,stars,text,date,"url":reviewUrl,status,pinned}`, []);
+  return r.length || hasSanity ? r : seed.reviews;
+}

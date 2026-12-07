@@ -1,0 +1,26 @@
+import { Card, Stack, Heading, Text, Box } from '@sanity/ui';
+
+const items: [string, string[]][] = [
+  ['Add a project', ['Open Projects, tap the + button.', 'Type a title, pick the county and services, add the cover photo and gallery from your phone camera roll.', 'Turn on "Featured on homepage" to show it in Recent work.', 'Tap Publish. The site updates in about 2 minutes.']],
+  ['Swap the hero photo', ['Open Site settings, replace the Hero photo, set the focal point by dragging the hotspot circle.', 'Tap Publish.']],
+  ['Hide or show a review', ['Open Reviews, open the review, change Status to Hidden or Showing, tap Publish.', 'New 4 and 5 star reviews show automatically. 1 to 3 star reviews wait Hidden until you show them.']],
+  ['Update a lead', ['Open Leads, open the lead, change Status (New, Contacted, Quoted, Won, Lost), tap Publish.']],
+];
+
+export function HelpTool() {
+  return (
+    <Box padding={4}>
+      <Stack space={5}>
+        <Heading size={3}>How do I...</Heading>
+        {items.map(([h, steps]) => (
+          <Card key={h} padding={4} radius={2} shadow={1}>
+            <Stack space={3}>
+              <Heading size={1}>{h}</Heading>
+              {steps.map((s, i) => <Text key={i} size={2}>{i + 1}. {s}</Text>)}
+            </Stack>
+          </Card>
+        ))}
+      </Stack>
+    </Box>
+  );
+}
