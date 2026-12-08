@@ -16,7 +16,7 @@ export const siteSettings = {
   aboutText:
     'Adam Patterson has spent more than 20 years running heavy equipment and 15 of them installing septic systems. KCC Grading and Septic is owner operated, so the person who walks your site is the person who runs the machine. Every job gets done right and the site gets cleaned up when we leave.',
   aboutImage: '/images/jobs/excavator.jpg' as string | null,
-  facebook: '',
+  facebook: 'https://www.facebook.com/profile.php?id=61581132283015',
   googleProfile: '',
   googleRating: null as number | null,
   googleReviewCount: null as number | null,
@@ -115,7 +115,7 @@ export interface Review { id: string; author: string; photo?: any; avatar?: stri
 // Real customer testimonials only. Never fabricate. Google reviews will join these when a Business Profile exists.
 export const reviews: Review[] = [
   {
-    id: 'testimonial-chicken-house', source: 'Direct', author: 'Franklin County customer', status: 'Showing', pinned: true,
+    id: 'testimonial-chicken-house', source: 'Direct', author: 'D.J., Franklin County', status: 'Showing', pinned: true,
     text: 'Adam was a lifesaver. After initially hiring someone who then realized the job was way more than they could do, KCC was able to come in and get the job done right. He ended up taking out over 110 tons of debris from this chicken house and now the land is like there was never anything there! Very professional and amazing results!',
     photo: '/images/jobs/aerial-cleared-pad.jpg', projectSlug: 'tear-down-clearing-and-grading-of-600ft-chicken-house', projectTitle: 'Tear down, clearing and grading of 600ft chicken house',
   },
