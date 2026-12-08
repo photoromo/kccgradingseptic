@@ -1,22 +1,33 @@
 ---
+import { img } from '../lib/sanity';
 const { reviews, rating, count, reviewsUrl } = Astro.props;
 const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+const hasGoogle = reviews.some((r: any) => r.source === 'Google');
 ---
 <div>
-  <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-6">
-    {rating && <p class="text-chrome"><span class="font-display text-3xl text-accent">{Number(rating).toFixed(1)}</span> <span class="text-accent" aria-hidden="true">★★★★★</span> <span class="sr-only">{rating} out of 5 stars</span> on Google, {count} reviews</p>}
-    {reviewsUrl && <a class="text-accent font-semibold underline" href={reviewsUrl} rel="noopener" target="_blank">Read all reviews on Google</a>}
-  </div>
-  <div class="slider" id="review-slider" tabindex="0" aria-label="Featured Google reviews">
-    {reviews.map((r: any) => (
-      <figure class="bg-steel border-l-[3px] border-accent p-5 rounded-r">
-        <div class="text-accent text-xl" aria-label={`${r.stars} out of 5 stars`}>{stars(r.stars)}</div>
-        <blockquote class="mt-2 text-chrome">{r.text}</blockquote>
-        <figcaption class="mt-3 text-sm font-semibold">{r.author}
-          <span class="font-normal text-chrome"> · {new Date(r.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
-          {r.url && <a href={r.url} rel="noopener" target="_blank" class="block text-accent font-normal underline">View on Google</a>}
-        </figcaption>
-      </figure>
-    ))}
+  {(rating || reviewsUrl) && hasGoogle && (
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-6">
+      {rating && <p class="text-chrome"><span class="font-display text-3xl text-accent">{Number(rating).toFixed(1)}</span> <span class="text-accent" aria-hidden="true">★★★★★</span> <span class="sr-only">{rating} out of 5 stars</span> on Google, {count} reviews</p>}
+      {reviewsUrl && <a class="text-accent font-semibold underline" href={reviewsUrl} rel="noopener" target="_blank">Read all reviews on Google</a>}
+    </div>
+  )}
+  <div class:list={['gap-4', reviews.length === 1 ? 'grid' : 'slider']} id="review-slider" tabindex={reviews.length > 1 ? 0 : undefined} aria-label="Customer testimonials">
+    {reviews.map((r: any) => {
+      const photo = r.photo ? img(r.photo, 900, 600) : null;
+      return (
+        <figure class:list={['bg-steel border-l-[3px] border-accent rounded-r overflow-hidden', reviews.length === 1 && photo ? 'md:grid md:grid-cols-5' : '']}>
+          {photo && <img src={photo} alt={r.projectTitle ? `Finished job: ${r.projectTitle}` : 'Completed job'} width="900" height="600" loading="lazy" class="w-full h-56 md:h-full object-cover md:col-span-2" />}
+          <div class="p-5 md:p-8 md:col-span-3 md:flex md:flex-col md:justify-center">
+            {r.stars ? <div class="text-accent text-xl" aria-label={`${r.stars} out of 5 stars`}>{stars(r.stars)}</div> : null}
+            <blockquote class="mt-2 text-lg text-white">&ldquo;{r.text}&rdquo;</blockquote>
+            <figcaption class="mt-4 text-sm font-semibold">{r.author}
+              {r.date && <span class="font-normal text-chrome"> · {new Date(r.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>}
+              {r.projectSlug && <a href={`/projects/${r.projectSlug}`} class="block text-accent font-normal underline">See the job: {r.projectTitle}</a>}
+              {r.url && <a href={r.url} rel="noopener" target="_blank" class="block text-accent font-normal underline">View on Google</a>}
+            </figcaption>
+          </div>
+        </figure>
+      );
+    })}
   </div>
 </div>

@@ -111,6 +111,12 @@ export const projects: Project[] = [
 projects.forEach((x, k) => { x.featured = [1, 2, 3, 7, 8, 10, 11].includes(k + 1); });
 projects.sort((a, b) => b.date.localeCompare(a.date));
 
-export interface Review { id: string; author: string; photo?: string; stars: number; text: string; date: string; url?: string; status: 'New' | 'Showing' | 'Hidden'; pinned?: boolean; }
-// Intentionally empty: reviews are real Google reviews pasted by Adam or synced. Never fabricate.
-export const reviews: Review[] = [];
+export interface Review { id: string; author: string; photo?: any; avatar?: string; source?: 'Google' | 'Direct'; stars?: number; text: string; date?: string; projectSlug?: string; projectTitle?: string; url?: string; status: 'New' | 'Showing' | 'Hidden'; pinned?: boolean; }
+// Real customer testimonials only. Never fabricate. Google reviews will join these when a Business Profile exists.
+export const reviews: Review[] = [
+  {
+    id: 'testimonial-chicken-house', source: 'Direct', author: 'Franklin County customer', status: 'Showing', pinned: true,
+    text: 'Adam was a lifesaver. After initially hiring someone who then realized the job was way more than they could do, KCC was able to come in and get the job done right. He ended up taking out over 110 tons of debris from this chicken house and now the land is like there was never anything there! Very professional and amazing results!',
+    photo: '/images/jobs/aerial-cleared-pad.jpg', projectSlug: 'tear-down-clearing-and-grading-of-600ft-chicken-house', projectTitle: 'Tear down, clearing and grading of 600ft chicken house',
+  },
+];

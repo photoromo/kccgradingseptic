@@ -55,7 +55,7 @@ const about = s.aboutImage ? img(s.aboutImage, 800, 800) : '/images/job-placehol
   {reviews.length > 0 && (
     <section class="bg-charcoal py-16" id="reviews">
       <div class="max-w-6xl mx-auto px-4">
-        <SectionHeading title="Featured Google reviews" class="mb-6" />
+        <SectionHeading title={reviews.some((r: any) => r.source === 'Google') ? 'Featured Google reviews' : 'Customer testimonials'} class="mb-6" />
         <ReviewSlider reviews={reviews} rating={s.googleRating} count={s.googleReviewCount} reviewsUrl={s.googleReviewsUrl} />
       </div>
     </section>

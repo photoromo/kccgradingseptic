@@ -49,6 +49,6 @@ export async function getProjects(): Promise<(Project & { coverImg?: any; galler
   return r.length ? r : seed.projects;
 }
 export async function getReviews(): Promise<Review[]> {
-  const r: any[] = await q(`*[_type=="review" && status=="Showing"]|order(pinned desc, date desc){"id":googleId,"author":authorName,"photo":authorPhotoUrl,stars,text,date,"url":reviewUrl,status,pinned}`, []);
+  const r: any[] = await q(`*[_type=="review" && status=="Showing"]|order(pinned desc, date desc){"id":googleId,"author":authorName,"photo":authorPhotoUrl,stars,text,date,"url":reviewUrl,source,photo,"projectTitle":project->title,"projectSlug":project->slug.current,status,pinned}`, []);
   return r.length || hasSanity ? r : seed.reviews;
 }
