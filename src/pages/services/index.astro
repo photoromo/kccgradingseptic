@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Button from '../../components/Button.astro';
+import { PHONE_DISPLAY, PHONE_TEL } from '../../lib/site';
+import { getServices } from '../../lib/sanity';
+const services = await getServices();
+---
+<Base title="Services | Septic, Site Work and Land Care | KCC Grading and Septic" description="Septic installation, land clearing, grading, driveways, water lines, bush hogging, pond cleanup and more across North Georgia.">
+  <section class="max-w-6xl mx-auto px-4 py-14">
+    <SectionHeading title="Our services" as="h1" />
+    <p class="mt-6 text-lg text-chrome max-w-3xl">Septic systems, site work and land care, all done with our own equipment by an owner who runs the machines himself.</p>
+    <div class="grid md:grid-cols-3 gap-5 mt-8">{services.map((g) => <ServiceCard {...g} />)}</div>
+    <div class="mt-10 flex flex-col sm:flex-row gap-3"><Button href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</Button><Button href="/contact#estimate" variant="secondary">Get a free estimate</Button></div>
+  </section>
+</Base>

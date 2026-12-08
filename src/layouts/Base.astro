@@ -5,7 +5,7 @@ import { getSettings } from '../lib/sanity';
 const { title, description = 'State certified septic installation, land clearing and grading across North Georgia. Free estimates. Call 706-391-5814.', jsonLd = [], noindex = false, ogImage = '/images/logo-badge.png' } = Astro.props;
 const settings = await getSettings();
 const canonical = new URL(Astro.url.pathname, SITE).href;
-const nav = [['Services', '/services/septic'], ['Projects', '/projects'], ['Service area', '/service-area/hall-county'], ['About', '/#about']];
+const nav = [['Services', '/services'], ['Projects', '/projects'], ['Service area', '/service-area/hall-county'], ['About', '/#about']];
 const schemas = [localBusinessJsonLd(settings), ...jsonLd];
 ---
 <!doctype html>

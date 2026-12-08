@@ -10,12 +10,14 @@ export async function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s, projects: projects.filter((p) => p.services?.includes(s.slug)).slice(0, 6) } }));
 }
 const { s, projects } = Astro.props;
+const all = await getServices();
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Service', name: s.name, provider: { '@type': 'LocalBusiness', name: BUSINESS, telephone: '+1-706-391-5814' }, areaServed: 'North Georgia', description: s.shortLine },
   ...(s.faqs?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
 ];
 ---
 <Base title={`${s.name} in North Georgia | KCC Grading and Septic`} description={s.shortLine} jsonLd={jsonLd}>
+  <nav class="bg-black border-b border-line" aria-label="Services"><div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap gap-2">{all.map((x) => <a href={`/services/${x.slug}`} class:list={['btn !min-h-[40px]', x.slug === s.slug ? 'btn-primary' : 'btn-secondary']}>{x.name}</a>)}</div></nav>
   <section class="bg-charcoal py-14"><div class="max-w-4xl mx-auto px-4">
     <h1 class="text-4xl md:text-5xl section-heading">{s.name}</h1>
     <p class="mt-6 text-lg text-chrome">{s.longDescription}</p>
