@@ -1,5 +1,5 @@
 import { EmailMessage } from 'cloudflare:email';
-import { mutate, uploadImage } from './sanity';
+import { mutate, query, uploadImage } from './sanity';
 import { syncReviews, syncPhotos } from './sync';
 
 export interface Env {
@@ -8,6 +8,7 @@ export interface Env {
   SANITY_PROJECT_ID: string; SANITY_DATASET: string; SANITY_WRITE_TOKEN: string; SANITY_WEBHOOK_SECRET: string;
   GITHUB_REPO: string; GITHUB_DISPATCH_TOKEN: string;
   TURNSTILE_SECRET: string; LEAD_TO_EMAIL: string; LEAD_FROM_EMAIL: string; SITE_URL: string;
+  INVOICE_WEBHOOK_SECRET: string; RESEND_API_KEY: string; INVOICE_FROM_EMAIL: string; INVOICE_BCC_EMAIL: string;
   GOOGLE_CLIENT_ID: string; GOOGLE_CLIENT_SECRET: string; GOOGLE_REFRESH_TOKEN: string; GOOGLE_LOCATION?: string; GOOGLE_REVIEWS_URL?: string;
 }
 
@@ -81,10 +82,46 @@ async function handleRebuild(req: Request, env: Env): Promise<Response> {
   return new Response(r.ok ? 'queued' : 'dispatch failed', { status: r.ok ? 202 : 502 });
 }
 
+
+const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function toBase64(buf: ArrayBuffer) { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); }
+
+/** Sanity webhook (filter: _type == "invoice" && defined(sendRequest), projection: {_id}). Emails the saved invoice PDF through Resend. */
+async function handleInvoiceEmail(req: Request, env: Env): Promise<Response> {
+  const body = await req.text();
+  if (!(await verifySanity(req, body, env.INVOICE_WEBHOOK_SECRET))) return new Response('Bad signature', { status: 401 });
+  const id = (JSON.parse(body) as any)?._id as string | undefined;
+  if (!id) return new Response('no id', { status: 400 });
+  const inv = await query<any>(env, `*[_id=="${id.replace(/[^\w.-]/g, '')}"][0]{number,customerName,dueDate,items,discount,taxRate,amountPaid,status,sendRequest,"pdfUrl":pdf.asset->url}`);
+  if (!inv?.sendRequest?.to) return new Response('nothing to send', { status: 200 });
+  const done = (set: Record<string, unknown>) => mutate(env, [{ patch: { id, set, unset: ['sendRequest'] } }]);
+  try {
+    if (!inv.pdfUrl) throw new Error('PDF missing');
+    const sub = (inv.items ?? []).reduce((a: number, i: any) => a + (i.qty || 0) * (i.rate || 0), 0);
+    const taxable = Math.max(sub - (inv.discount || 0), 0);
+    const due = Math.max(taxable * (1 + (inv.taxRate || 0) / 100) - (inv.amountPaid || 0), 0);
+    const no = `INV-${String(inv.number).padStart(4, '0')}`;
+    const pdf = toBase64(await (await fetch(inv.pdfUrl)).arrayBuffer());
+    const html = `<p>Hi ${esc(inv.customerName ?? '')},</p>${inv.sendRequest.message ? `<p>${esc(inv.sendRequest.message).replace(/\n/g, '<br>')}</p>` : ''}<p>Your invoice ${no} from KCC Grading and Septic is attached.<br>Amount due: <b>${money(due)}</b>${inv.dueDate ? `<br>Due: ${esc(inv.dueDate)}` : ''}</p><p>Questions? Reply to this email or call 706-391-5814.</p><p>Thank you,<br>Adam Patterson<br>KCC Grading and Septic LLC</p>`;
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: `KCC Grading and Septic <${env.INVOICE_FROM_EMAIL}>`, to: [inv.sendRequest.to], bcc: env.INVOICE_BCC_EMAIL ? [env.INVOICE_BCC_EMAIL] : undefined, reply_to: env.LEAD_TO_EMAIL, subject: `Invoice ${no} from KCC Grading and Septic`, html, attachments: [{ filename: `${no}.pdf`, content: pdf }] }),
+    });
+    if (!r.ok) throw new Error(`Email service said ${r.status}: ${(await r.text()).slice(0, 200)}`);
+    await done({ emailedAt: new Date().toISOString(), emailError: '', ...(inv.status === 'Draft' || !inv.status ? { status: 'Sent' } : {}) });
+    return new Response('sent', { status: 200 });
+  } catch (e: any) {
+    console.error('invoice email failed', e);
+    await done({ emailError: String(e?.message ?? e).slice(0, 300) });
+    return new Response('failed', { status: 200 });
+  }
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(req.url);
     if (pathname === '/api/estimate' && req.method === 'POST') return handleEstimate(req, env);
+    if (pathname === '/api/invoice-email' && req.method === 'POST') return handleInvoiceEmail(req, env);
     if (pathname === '/api/rebuild' && req.method === 'POST') return handleRebuild(req, env);
     if (pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
     return env.ASSETS.fetch(req);

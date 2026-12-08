@@ -2,7 +2,7 @@ import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemas';
-import { structure } from './structure';
+import { structure, defaultDocumentNode } from './structure';
 import { HelpTool } from './help';
 
 const SINGLETONS = ['siteSettings'];
@@ -12,7 +12,7 @@ export default defineConfig({
   title: 'KCC Grading and Septic',
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'REPLACE_ME',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
-  plugins: [structureTool({ structure }), visionTool()],
+  plugins: [structureTool({ structure, defaultDocumentNode }), visionTool()],
   tools: [{ name: 'help', title: 'How do I', component: HelpTool }],
   schema: {
     types: schemaTypes,

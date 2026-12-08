@@ -17,6 +17,8 @@
     "TURNSTILE_SITEKEY": "REPLACE_ME",
     "LEAD_TO_EMAIL": "KCCgradingseptic@gmail.com",
     "LEAD_FROM_EMAIL": "estimates@REPLACE_DOMAIN",
+    "INVOICE_FROM_EMAIL": "invoices@REPLACE_DOMAIN",
+    "INVOICE_BCC_EMAIL": "KCCgradingseptic@gmail.com",
     "SITE_URL": "https://kcc-site.workers.dev"
   },
   "send_email": [{ "name": "LEAD_EMAIL", "destination_address": "KCCgradingseptic@gmail.com" }]

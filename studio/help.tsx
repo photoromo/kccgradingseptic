@@ -5,6 +5,7 @@ const items: [string, string[]][] = [
   ['Swap the hero photo', ['Open Site settings, replace the Hero photo, set the focal point by dragging the hotspot circle.', 'Tap Publish.']],
   ['Hide or show a review', ['Open Reviews, open the review, change Status to Hidden or Showing, tap Publish.', 'New 4 and 5 star reviews show automatically. 1 to 3 star reviews wait Hidden until you show them.']],
   ['Update a lead', ['Open Leads, open the lead, change Status (New, Contacted, Quoted, Won, Lost), tap Publish.']],
+  ['Make and send an invoice', ['Open Invoices, tap the + button. The number fills in for you.', 'Enter the customer, add line items (description, quantity, price each), and any tax, discount or deposit. It saves as you type.', 'Open the Invoice tab to see it. Download the PDF or a picture, or type an email and tap Email invoice.', 'To change it later, open it from the Invoices list, edit, and send again.']],
 ];
 
 export function HelpTool() {
