@@ -49,6 +49,7 @@ h1, h2, h3, h4, .font-display {
 @layer base { a { color: inherit; } }
 :focus-visible { outline: 3px solid var(--kcc-accent); outline-offset: 2px; }
 
+@layer components {
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 48px; padding: 0 1.5rem; border-radius: 4px;
@@ -82,4 +83,6 @@ label.lbl { display: block; font-weight: 600; margin-bottom: .25rem; font-size: 
 
 .has-mobile-bar { padding-bottom: 72px; }
 @media (min-width: 768px) { .has-mobile-bar { padding-bottom: 0; } }
+}
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
