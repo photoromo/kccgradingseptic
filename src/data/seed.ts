@@ -88,7 +88,7 @@ export const serviceGroups: ServiceGroup[] = [
   },
 ];
 
-// Placeholder projects. Replace with real jobs in the studio. Clearly marked.
+// Sample projects built from the owner photos; counties and stories are placeholders to confirm.
 export interface Project { title: string; slug: string; date: string; county: string; services: string[]; story: string; featured: boolean; cover: string | null; gallery: { url: string; caption: string; tag?: string }[]; }
 const J = '/images/jobs/';
 const sample = 'SAMPLE: replace this with a short story about the job, what the land looked like and what was done.';
@@ -99,11 +99,16 @@ const p = (n: number, title: string, county: string, services: string[], cover: 
 export const projects: Project[] = [
   p(1, 'Septic drain field installation', 'Hall', ['septic'], 'septic-drain-field-1', [['septic-drain-field-1', 'Drain field lines set in red clay'], ['septic-tank-pipes', 'Tank and PVC lines ready for hookup']]),
   p(2, 'Land clearing and building pad', 'Habersham', ['site-work'], 'aerial-cleared-pad', [['aerial-cleared-pad', 'Cleared and graded pad, aerial view']]),
-  p(3, 'Septic system for a new home', 'Stephens', ['septic'], 'septic-drain-field-2', [['septic-trench-crew', 'Crew setting chamber lines in the trench'], ['septic-drain-field-2', 'Finished lines before backfill']]),
+  p(3, 'Septic system for a new home', 'Stephens', ['septic'], 'septic-drain-field-2', [['septic-trench-crew', 'Crew setting chamber lines in the trench'], ['septic-drain-field-2', 'Finished lines before backfill'], ['septic-lines-field', 'Center line with riser pipe']]),
   p(4, 'Site cleanup and debris hauling', 'Elbert', ['site-work'], 'debris-hauling', [['debris-hauling', 'Loading a roll-off with the excavator']]),
   p(5, 'Pasture brush cutting', 'Franklin', ['land-care'], 'pasture-bush-hog', [['pasture-bush-hog', 'Mowed and cleaned pasture']]),
   p(6, 'Equipment on site, Rabun County', 'Rabun', ['site-work'], 'hero', [['excavator', 'Mini excavator ready to work'], ['hero', 'Truck and trailer on the job']]),
+  p(7, 'Four-rail fence with wire mesh', 'Banks', ['land-care'], 'fence-build-1', [['fence-build-1', 'New fence line beside the house'], ['fence-build-2', 'Pressure-treated posts and rails with welded wire']]),
+  p(8, 'Site work for a new home', 'Jackson', ['site-work'], 'new-home-site-work', [['new-home-site-work', 'Excavator and skid steer grading around the new build'], ['skid-steer-night', 'Skid steer with brush cutter, loaded for the next job']]),
+  p(9, 'Septic drain field and PVC hookup', 'White', ['septic'], 'septic-pvc-hookup', [['septic-pvc-hookup', 'Chamber lines tied into the PVC header'], ['septic-diagonal-run', 'Long chamber run with distribution line']]),
 ];
+projects.forEach((x, k) => { x.featured = [1, 2, 3, 7, 8, 9].includes(k + 1); });
+projects.sort((a, b) => b.date.localeCompare(a.date));
 
 export interface Review { id: string; author: string; photo?: string; stars: number; text: string; date: string; url?: string; status: 'New' | 'Showing' | 'Hidden'; pinned?: boolean; }
 // Intentionally empty: reviews are real Google reviews pasted by Adam or synced. Never fabricate.
