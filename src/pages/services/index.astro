@@ -4,6 +4,7 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import Button from '../../components/Button.astro';
 import { PHONE_DISPLAY, PHONE_TEL } from '../../lib/site';
+import ServiceTile from '../../components/ServiceTile.astro';
 import { getServices } from '../../lib/sanity';
 const services = await getServices();
 ---
@@ -12,6 +13,12 @@ const services = await getServices();
     <SectionHeading title="Our services" as="h1" />
     <p class="mt-6 text-lg text-chrome max-w-3xl">Septic systems, site work and land care, all done with our own equipment by an owner who runs the machines himself.</p>
     <div class="grid md:grid-cols-3 gap-5 mt-8">{services.map((g) => <ServiceCard {...g} />)}</div>
-    <div class="mt-10 flex flex-col sm:flex-row gap-3"><Button href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</Button><Button href="/contact#estimate" variant="secondary">Get a free estimate</Button></div>
+    {services.map((g) => (
+      <div class="mt-14">
+        <div class="flex items-baseline justify-between flex-wrap gap-2"><h2 class="text-2xl md:text-3xl section-heading">{g.name}</h2><a href={`/services/${g.slug}`} class="text-accent font-semibold">About {g.name.toLowerCase()} &rarr;</a></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">{g.services.map((n: string) => <ServiceTile name={n} href={`/services/${g.slug}#${n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`} />)}</div>
+      </div>
+    ))}
+    <div class="mt-14 flex flex-col sm:flex-row gap-3"><Button href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</Button><Button href="/contact#estimate" variant="secondary">Get a free estimate</Button></div>
   </section>
 </Base>
