@@ -16,3 +16,17 @@ for (const f of walk('preview').filter((f) => f.endsWith('.html'))) {
   writeFileSync(f, h);
 }
 console.log('preview ready');
+// Artifact hosting reserves "_" prefixes and wants a meta tag: rename _astro -> assets, add search meta, drop non-latin fonts.
+import { renameSync } from 'node:fs';
+renameSync('preview/_astro', 'preview/assets');
+for (const f of readdirSync('preview/assets')) if (/\.woff$|cyrillic|greek|vietnamese|latin-ext/.test(f)) rmSync(join('preview/assets', f));
+for (const f of ['sitemap-0.xml', 'sitemap-index.xml', 'robots.txt']) rmSync(join('preview', f), { force: true });
+const meta = '<meta name="claude:search" content="Preview of a marketing website for a North Georgia grading, land clearing and septic installation company. Dark charcoal and gold theme with job photos, service cards, county pages and an estimate form.">';
+for (const f of walk('preview')) {
+  if (f.endsWith('.html') || f.endsWith('.css')) {
+    let t = readFileSync(f, 'utf8').replaceAll('_astro/', 'assets/');
+    if (f.endsWith('.html')) t = t.replace(/(<title>.*?<\/title>)/, `$1${meta}`);
+    writeFileSync(f, t);
+  }
+}
+console.log(walk('preview').map((f) => relative('preview', f)).join('\n'));

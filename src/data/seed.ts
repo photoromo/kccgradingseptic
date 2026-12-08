@@ -12,10 +12,10 @@ export const siteSettings = {
   heroHeading: 'Grading, clearing and septic done right.',
   heroText:
     'State certified septic installation and site work across North Georgia. Owner operated by Adam Patterson with 20+ years running equipment.',
-  heroImage: null as string | null,
+  heroImage: '/images/jobs/hero.jpg' as string | null,
   aboutText:
     'Adam Patterson has spent more than 20 years running heavy equipment and 15 of them installing septic systems. KCC Grading and Septic is owner operated, so the person who walks your site is the person who runs the machine. Every job gets done right and the site gets cleaned up when we leave.',
-  aboutImage: null as string | null,
+  aboutImage: '/images/jobs/excavator.jpg' as string | null,
   facebook: '',
   googleProfile: '',
   googleRating: null as number | null,
@@ -90,17 +90,19 @@ export const serviceGroups: ServiceGroup[] = [
 
 // Placeholder projects. Replace with real jobs in the studio. Clearly marked.
 export interface Project { title: string; slug: string; date: string; county: string; services: string[]; story: string; featured: boolean; cover: string | null; gallery: { url: string; caption: string; tag?: string }[]; }
-const p = (n: number, title: string, county: string, services: string[]): Project => ({
-  title, slug: `placeholder-project-${n}`, date: `2026-0${n}-15`, county, services, featured: true, cover: null, gallery: [],
-  story: 'PLACEHOLDER: replace this with a short story about the job, what the land looked like and what was done. Add real photos in the studio.',
+const J = '/images/jobs/';
+const sample = 'SAMPLE: replace this with a short story about the job, what the land looked like and what was done.';
+const p = (n: number, title: string, county: string, services: string[], cover: string, gallery: [string, string, string?][] = []): Project => ({
+  title, slug: `sample-project-${n}`, date: `2026-0${n}-15`, county, services, featured: true, cover: J + cover + '.jpg', story: sample,
+  gallery: gallery.map(([f, caption, tag]) => ({ url: J + f + '.jpg', caption, tag })),
 });
 export const projects: Project[] = [
-  p(1, 'Septic drain field install (placeholder)', 'Hall', ['septic']),
-  p(2, 'Land clearing and pad (placeholder)', 'Habersham', ['site-work']),
-  p(3, 'Mountain driveway (placeholder)', 'Rabun', ['site-work']),
-  p(4, 'Pond cleanup (placeholder)', 'Elbert', ['land-care']),
-  p(5, 'New septic system (placeholder)', 'Stephens', ['septic']),
-  p(6, 'Bush hogging and fencing (placeholder)', 'Franklin', ['land-care']),
+  p(1, 'Septic drain field installation', 'Hall', ['septic'], 'septic-drain-field-1', [['septic-drain-field-1', 'Drain field lines set in red clay'], ['septic-tank-pipes', 'Tank and PVC lines ready for hookup']]),
+  p(2, 'Land clearing and building pad', 'Habersham', ['site-work'], 'aerial-cleared-pad', [['aerial-cleared-pad', 'Cleared and graded pad, aerial view']]),
+  p(3, 'Septic system for a new home', 'Stephens', ['septic'], 'septic-drain-field-2', [['septic-trench-crew', 'Crew setting chamber lines in the trench'], ['septic-drain-field-2', 'Finished lines before backfill']]),
+  p(4, 'Site cleanup and debris hauling', 'Elbert', ['site-work'], 'debris-hauling', [['debris-hauling', 'Loading a roll-off with the excavator']]),
+  p(5, 'Pasture brush cutting', 'Franklin', ['land-care'], 'pasture-bush-hog', [['pasture-bush-hog', 'Mowed and cleaned pasture']]),
+  p(6, 'Equipment on site, Rabun County', 'Rabun', ['site-work'], 'hero', [['excavator', 'Mini excavator ready to work'], ['hero', 'Truck and trailer on the job']]),
 ];
 
 export interface Review { id: string; author: string; photo?: string; stars: number; text: string; date: string; url?: string; status: 'New' | 'Showing' | 'Hidden'; pinned?: boolean; }

@@ -6,3 +6,4 @@ dist
 .env
 studio/dist
 studio/.sanity
+preview
