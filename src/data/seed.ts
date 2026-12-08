@@ -1,5 +1,5 @@
 // Seed content used (a) to populate Sanity via `studio/seed.mjs` and (b) as a build-time fallback
-// when SANITY_PROJECT_ID is not set, so the site always builds. DRAFT copy marked (confirm) needs Adam's sign off.
+// when SANITY_PROJECT_ID is not set, so the site always builds. DRAFT copy marked needs Adam's sign off.
 
 export const PHONE_DISPLAY = '706-391-5814';
 export const PHONE_TEL = '+17063915814';
@@ -8,7 +8,7 @@ export const EMAIL = 'KCCgradingseptic@gmail.com';
 export const siteSettings = {
   phone: PHONE_DISPLAY,
   email: EMAIL,
-  hours: 'Mon to Sat, 7:00 am to 6:00 pm (placeholder, confirm)',
+  hours: '',
   heroHeading: 'Grading, clearing and septic done right.',
   heroText:
     'State certified septic installation and site work across North Georgia. Owner operated by Adam Patterson with 20+ years running equipment.',
@@ -58,10 +58,10 @@ export const serviceGroups: ServiceGroup[] = [
   {
     name: 'Septic systems', slug: 'septic', icon: 'tank',
     shortLine: 'New system installation, replacements and repairs. 15 years of septic experience.',
-    longDescription: 'Adam is a state certified septic installer with 15 years of experience. We install new septic systems, replace failed ones and repair what can be saved, from the first site evaluation through final grading. (confirm: replacements and repairs)',
-    services: ['New septic system installation', 'Septic replacements (confirm)', 'Septic repairs (confirm)', 'Drain field installation'],
+    longDescription: 'Adam is a state certified septic installer with 15 years of experience. We install new septic systems, replace failed ones and repair what can be saved, from the first site evaluation through final grading.',
+    services: ['New septic system installation', 'Septic replacements', 'Septic repairs', 'Drain field installation'],
     faqs: [
-      { q: 'How long does a septic installation take?', a: 'Most residential systems are in the ground in one to three days once permits and soil approval are done. Adam will give you a schedule at the estimate. (confirm)' },
+      { q: 'How long does a septic installation take?', a: 'Most residential systems are in the ground in one to three days once permits and soil approval are done. Adam will give you a schedule at the estimate.' },
       { q: 'Are you licensed?', a: 'Yes. KCC Grading and Septic is licensed and insured, and Adam is a state certified septic installer.' },
       { q: 'Do you give free estimates?', a: 'Yes. Adam walks the site and gives you a free estimate.' },
     ],
@@ -73,7 +73,7 @@ export const serviceGroups: ServiceGroup[] = [
     services: ['Land and site clearing', 'Grading and leveling', 'Driveway construction', 'Water line installation', 'Tree and stump removal', 'Underbrushing'],
     faqs: [
       { q: 'Can you clear and grade a lot in one visit?', a: 'Most lots take a few days depending on size and tree cover. Adam walks the property first and gives a schedule with the estimate.' },
-      { q: 'Do you haul away the debris?', a: 'We can burn, pile or haul depending on what the site allows. We will talk it through at the estimate. (confirm)' },
+      { q: 'Do you haul away the debris?', a: 'We can burn, pile or haul depending on what the site allows. We will talk it through at the estimate.' },
     ],
   },
   {
@@ -91,9 +91,9 @@ export const serviceGroups: ServiceGroup[] = [
 // Sample projects built from the owner photos; counties and stories are placeholders to confirm.
 export interface Project { title: string; slug: string; date: string; county: string; customLocation?: string; services: string[]; story: string; featured: boolean; cover: string | null; gallery: { url: string; caption: string; tag?: string }[]; }
 const J = '/images/jobs/';
-const sample = 'SAMPLE: replace this with a short story about the job, what the land looked like and what was done.';
+const stories: Record<number, string> = {1: "New drain field in red clay: chamber lines set level in the trenches, tied into the tank with PVC and ready for inspection before backfill.", 2: "The old 600 ft chicken house was torn down, the site cleared and the ground graded into a clean, usable pad, with the debris hauled out and the pasture edges left tidy.", 3: "A septic system for a new home. The crew set the chamber lines by hand in the trench, checked grade and connected the distribution lines before the trenches were covered.", 4: "Site cleanup with the excavator loading a roll-off container, so brush, lumber and old material leave the property in one trip.", 5: "Overgrown pasture cut down and cleaned up so the field is usable again.", 6: "Equipment mobilized to the job site, ready to start clearing and grading.", 7: "A four-rail fence with welded wire mesh along the side of the house. Pressure treated posts and rails, set straight and tight.", 8: "Grading and site work around a new home build with the mini excavator and the track skid steer.", 10: "A long, straight trench for a well line, about 300 feet, cut to depth with the PVC risers staged at the well end.", 11: "An old trash pit opened up and dug out to 10 feet deep with the mini excavator so the ground can be cleaned and filled properly."};
 const p = (n: number, title: string, county: string, services: string[], cover: string, gallery: [string, string, string?][] = []): Project => ({
-  title, slug: `sample-project-${n}`, date: `2026-${String(n).padStart(2, '0')}-15`, county, services, featured: true, cover: J + cover + '.jpg', story: sample,
+  title, slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), date: `2026-${String(n).padStart(2, '0')}-15`, county, services, featured: true, cover: J + cover + '.jpg', story: stories[n] ?? '',
   gallery: gallery.map(([f, caption, tag]) => ({ url: J + f + '.jpg', caption, tag })),
 });
 export const projects: Project[] = [
