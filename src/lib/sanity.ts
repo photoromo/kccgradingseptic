@@ -45,7 +45,7 @@ export async function getCounties(): Promise<(County & { featured?: Project[] })
 }
 export async function getProjects(): Promise<(Project & { coverImg?: any; galleryImgs?: any[] })[]> {
   if (!client) return seed.projects;
-  const r: any[] = await client.fetch(`*[_type=="project"]|order(date desc){title,"slug":slug.current,date,"county":county->name,"services":services[]->slug.current,"story":story,featured,"coverImg":cover,"galleryImgs":gallery[]{...,caption,tag}}`);
+  const r: any[] = await client.fetch(`*[_type=="project"]|order(date desc){title,"slug":slug.current,date,"county":county->name,customLocation,"services":services[]->slug.current,"story":story,featured,"coverImg":cover,"galleryImgs":gallery[]{...,caption,tag}}`);
   return r.length ? r : seed.projects;
 }
 export async function getReviews(): Promise<Review[]> {

@@ -5,7 +5,7 @@ Every time you tap **Publish**, the site rebuilds and updates in about 2 minutes
 
 ## Add a project
 1. Projects, tap **+**.
-2. Title, county, services. Add the cover photo, then the gallery from your camera roll. Tag photos Before or After if useful.
+2. Title, county (dropdown of the 11), optional Custom location (type any town or place and it shows instead of the county), services. Add the cover photo, then the gallery from your camera roll. Tag photos Before or After if useful.
 3. Turn on **Featured on homepage** to show it in Recent work (the 6 newest featured show).
 4. Tap **Publish**.
 

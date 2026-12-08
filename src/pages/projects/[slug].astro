@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Button from '../../components/Button.astro';
-import { PHONE_DISPLAY, PHONE_TEL, countySlug } from '../../lib/site';
+import { PHONE_DISPLAY, PHONE_TEL, countySlug, placeLabel } from '../../lib/site';
 import { getProjects, img } from '../../lib/sanity';
 export async function getStaticPaths() { return (await getProjects()).map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props;
@@ -12,8 +12,8 @@ const gallery = (p.galleryImgs || p.gallery || []).map((g: any) => ({ url: g.url
   <article class="max-w-5xl mx-auto px-4 py-12">
     <p><a href="/projects" class="text-accent font-semibold">&larr; All projects</a></p>
     <h1 class="text-4xl md:text-5xl mt-3 section-heading">{p.title}</h1>
-    <p class="mt-5 text-chrome"><a class="underline" href={`/service-area/${countySlug(p.county)}`}>{p.county} County, GA</a> · {new Date(p.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</p>
-    <img src={cover} alt={`${p.title}, ${p.county} County, GA`} width="1400" height="900" fetchpriority="high" class="w-full mt-6 rounded aspect-[3/2] object-cover" />
+    <p class="mt-5 text-chrome"><a class="underline" href={`/service-area/${countySlug(p.county)}`}>{placeLabel(p)}</a> · {new Date(p.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</p>
+    <img src={cover} alt={`${p.title}, ${placeLabel(p)}`} width="1400" height="900" fetchpriority="high" class="w-full mt-6 rounded aspect-[3/2] object-cover" />
     <p class="mt-6 text-lg text-chrome max-w-3xl">{p.story}</p>
     {gallery.length > 0 && <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-8">{gallery.map((g: any) => (
       <figure><a href={g.url} class="lightbox block"><img src={g.thumb} alt={g.caption || p.title} width="600" height="450" loading="lazy" class="w-full aspect-[4/3] object-cover rounded" /></a>

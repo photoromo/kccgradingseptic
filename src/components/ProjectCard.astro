@@ -1,14 +1,15 @@
 ---
 import { img } from '../lib/sanity';
+import { placeLabel } from '../lib/site';
 const { project } = Astro.props;
 const cover = project.coverImg ? img(project.coverImg, 800, 600) : project.cover || '/images/job-placeholder.svg';
 ---
 <a href={`/projects/${project.slug}`} class="group block bg-steel overflow-hidden rounded">
   <div class="aspect-[4/3] overflow-hidden bg-charcoal">
-    <img src={cover} alt={`${project.title}, ${project.county} County, GA`} width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+    <img src={cover} alt={`${project.title}, ${placeLabel(project)}`} width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
   </div>
   <div class="p-4 border-t-[3px] border-accent">
     <h3 class="text-xl">{project.title}</h3>
-    <p class="text-chrome text-sm mt-1">{project.county} County, GA</p>
+    <p class="text-chrome text-sm mt-1">{placeLabel(project)}</p>
   </div>
 </a>

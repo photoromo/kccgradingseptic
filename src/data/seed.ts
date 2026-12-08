@@ -89,7 +89,7 @@ export const serviceGroups: ServiceGroup[] = [
 ];
 
 // Sample projects built from the owner photos; counties and stories are placeholders to confirm.
-export interface Project { title: string; slug: string; date: string; county: string; services: string[]; story: string; featured: boolean; cover: string | null; gallery: { url: string; caption: string; tag?: string }[]; }
+export interface Project { title: string; slug: string; date: string; county: string; customLocation?: string; services: string[]; story: string; featured: boolean; cover: string | null; gallery: { url: string; caption: string; tag?: string }[]; }
 const J = '/images/jobs/';
 const sample = 'SAMPLE: replace this with a short story about the job, what the land looked like and what was done.';
 const p = (n: number, title: string, county: string, services: string[], cover: string, gallery: [string, string, string?][] = []): Project => ({
