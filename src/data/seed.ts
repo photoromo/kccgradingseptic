@@ -93,7 +93,7 @@ export interface Project { title: string; slug: string; date: string; county: st
 const J = '/images/jobs/';
 const sample = 'SAMPLE: replace this with a short story about the job, what the land looked like and what was done.';
 const p = (n: number, title: string, county: string, services: string[], cover: string, gallery: [string, string, string?][] = []): Project => ({
-  title, slug: `sample-project-${n}`, date: `2026-0${n}-15`, county, services, featured: true, cover: J + cover + '.jpg', story: sample,
+  title, slug: `sample-project-${n}`, date: `2026-${String(n).padStart(2, '0')}-15`, county, services, featured: true, cover: J + cover + '.jpg', story: sample,
   gallery: gallery.map(([f, caption, tag]) => ({ url: J + f + '.jpg', caption, tag })),
 });
 export const projects: Project[] = [
@@ -105,8 +105,10 @@ export const projects: Project[] = [
   p(6, 'Equipment on site, Rabun County', 'Rabun', ['site-work'], 'hero', [['excavator', 'Mini excavator ready to work'], ['hero', 'Truck and trailer on the job']]),
   p(7, 'Four-rail fence with wire mesh', 'Banks', ['land-care'], 'fence-build-1', [['fence-build-1', 'New fence line beside the house'], ['fence-build-2', 'Pressure-treated posts and rails with welded wire']]),
   p(8, 'Site work for a new home', 'Jackson', ['site-work'], 'new-home-site-work', [['new-home-site-work', 'Excavator and skid steer grading around the new build'], ['skid-steer-night', 'Skid steer with brush cutter, loaded for the next job']]),
+  p(10, '300 ft well line trench and pipe installation', 'Franklin', ['site-work'], 'well-line-trench', [['well-line-trench', 'Straight, clean trench with PVC risers staged at the well end']]),
+  p(11, 'Old trash pit excavation and cleanout, 10 ft deep', 'Banks', ['land-care'], 'trash-pit-excavation', [['trash-pit-excavation', 'Pit opened to a 10 ft depth with the mini excavator']]),
 ];
-projects.forEach((x, k) => { x.featured = [1, 2, 3, 5, 7, 8].includes(k + 1); });
+projects.forEach((x, k) => { x.featured = [1, 2, 3, 7, 8, 10, 11].includes(k + 1); });
 projects.sort((a, b) => b.date.localeCompare(a.date));
 
 export interface Review { id: string; author: string; photo?: string; stars: number; text: string; date: string; url?: string; status: 'New' | 'Showing' | 'Hidden'; pinned?: boolean; }
