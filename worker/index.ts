@@ -7,7 +7,7 @@ export interface Env {
   LEAD_EMAIL: { send(m: EmailMessage): Promise<void> };
   SANITY_PROJECT_ID: string; SANITY_DATASET: string; SANITY_WRITE_TOKEN: string; SANITY_WEBHOOK_SECRET: string;
   GITHUB_REPO: string; GITHUB_DISPATCH_TOKEN: string;
-  TURNSTILE_SECRET: string; LEAD_TO_EMAIL: string; LEAD_FROM_EMAIL: string; SITE_URL: string;
+  TURNSTILE_SECRET: string; LEAD_TO_EMAIL: string; LEAD_FROM_EMAIL: string; SITE_URL: string; STUDIO_URL: string;
   INVOICE_WEBHOOK_SECRET: string; RESEND_API_KEY: string; INVOICE_FROM_EMAIL: string; INVOICE_BCC_EMAIL: string;
   GOOGLE_CLIENT_ID: string; GOOGLE_CLIENT_SECRET: string; GOOGLE_REFRESH_TOKEN: string; GOOGLE_LOCATION?: string; GOOGLE_REVIEWS_URL?: string;
 }
@@ -45,7 +45,7 @@ async function handleEstimate(req: Request, env: Env): Promise<Response> {
   const _id = `lead-${crypto.randomUUID()}`;
   await mutate(env, [{ create: { _id, _type: 'lead', ...lead, photos: photoRefs, receivedAt: new Date().toISOString(), status: 'New' } }]);
 
-  const studioUrl = `https://kcc.sanity.studio/structure/lead;${_id}`;
+  const studioUrl = `${env.STUDIO_URL}/structure/lead;${_id}`;
   const html = `<h2>New estimate request</h2><p><b>${esc(lead.name)}</b><br>Phone: <a href="tel:${esc(lead.phone)}">${esc(lead.phone)}</a><br>Email: ${esc(lead.email) || 'n/a'}<br>County: ${esc(lead.county) || 'n/a'}<br>Address: ${esc(lead.address) || 'n/a'}<br>Service: ${esc(lead.service)}</p><p>${esc(lead.notes).replace(/\n/g, '<br>')}</p><p>${photoRefs.length} photo(s) attached in the studio.</p><p><a href="${studioUrl}">Open lead in the studio</a></p>`;
   try { await sendMail(env, `New estimate request from ${lead.name}`, html, lead.email); } catch (e) { console.error('email failed (lead is saved)', e); }
   return redirect('/thank-you');

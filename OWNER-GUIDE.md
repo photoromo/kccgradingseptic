@@ -1,6 +1,6 @@
 # Owner guide (Adam)
 
-Log in at **kcc.sanity.studio** from your phone or computer. Menu: Projects, Reviews, Leads, Services, Counties, Site settings. The "How do I" tab has these same steps.
+Log in at **studio.yourdomain.com** (the studio address, filled in at launch) from your phone or computer. Menu: Projects, Reviews, Leads, Services, Counties, Site settings. The "How do I" tab has these same steps.
 Every time you tap **Publish**, the site rebuilds and updates in about 2 minutes. You cannot break the layout from the studio.
 
 ## Add a project

@@ -19,6 +19,7 @@
     "LEAD_FROM_EMAIL": "estimates@REPLACE_DOMAIN",
     "INVOICE_FROM_EMAIL": "invoices@REPLACE_DOMAIN",
     "INVOICE_BCC_EMAIL": "KCCgradingseptic@gmail.com",
+    "STUDIO_URL": "https://kcc-studio.REPLACE_ACCOUNT.workers.dev",
     "SITE_URL": "https://kcc-site.workers.dev"
   },
   "send_email": [{ "name": "LEAD_EMAIL", "destination_address": "KCCgradingseptic@gmail.com" }]

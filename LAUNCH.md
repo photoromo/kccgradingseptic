@@ -1,6 +1,6 @@
 # Launch checklist (steps that need Adam's accounts)
 
-1. **Sanity**: `cd studio && npx sanity init --env` (or create project at sanity.io/manage), then `npm run deploy` (hostname `kcc`). Create an Editor/Write API token. Run `SANITY_PROJECT_ID=.. SANITY_WRITE_TOKEN=.. npm run seed` in `studio/`. Add CORS origins (preview + domain). Add the publish webhook to `https://<host>/api/rebuild` with a secret.
+1. **Sanity**: `cd studio && npx sanity init --env` (or create project at sanity.io/manage), (the studio is hosted on Cloudflare, not sanity.studio: see Studio hosting below). Create an Editor/Write API token. Run `SANITY_PROJECT_ID=.. SANITY_WRITE_TOKEN=.. npm run seed` in `studio/`. Add CORS origins (preview + domain). Add the publish webhook to `https://<host>/api/rebuild` with a secret.
 2. **GitHub**: Actions variables `SANITY_PROJECT_ID`, `SITE_URL`, `TURNSTILE_SITEKEY`. Secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 3. **Worker secrets** (`npx wrangler secret put NAME`): `SANITY_WRITE_TOKEN`, `SANITY_WEBHOOK_SECRET`, `GITHUB_DISPATCH_TOKEN` (fine-grained, Contents: write... repository_dispatch needs Contents write), `TURNSTILE_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`. Set vars in `wrangler.jsonc` (`SANITY_PROJECT_ID`, `LEAD_FROM_EMAIL`, `GOOGLE_LOCATION` = `accounts/<id>/locations/<id>`, `GOOGLE_REVIEWS_URL`).
 4. **Email**: Cloudflare Email Routing on, verify KCCgradingseptic@gmail.com as destination.
@@ -16,3 +16,7 @@
 - Add a second Sanity webhook (sanity.io/manage > API > Webhooks): URL `https://<host>/api/invoice-email`, dataset production, trigger on Create and Update, filter `_type == "invoice" && defined(sendRequest)`, projection `{_id}`, a secret. Save that secret with `npx wrangler secret put INVOICE_WEBHOOK_SECRET`.
 - Edit the existing publish webhook (`/api/rebuild`) filter to `_type != "invoice" && _type != "lead"` so invoices never trigger site rebuilds.
 - Without Resend set up, Download PDF and Download picture still work; send them by hand.
+
+## Studio hosting (Cloudflare, free)
+- `.github/workflows/deploy-studio.yml` builds the studio and deploys it as the `kcc-studio` Worker whenever `studio/**` changes on main. It uses the same GitHub variables and Cloudflare secrets as the site.
+- Once the domain is chosen: uncomment the `routes` line in `studio/wrangler.jsonc` (`studio.<domain>`), set `STUDIO_URL` in the root `wrangler.jsonc`, and add `https://studio.<domain>` to the Sanity CORS origins with credentials allowed.
