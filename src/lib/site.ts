@@ -4,7 +4,7 @@ export const BUSINESS = 'KCC Grading and Septic LLC';
 export const TAGLINE = 'Built on hard work. Driven by results.';
 export const placeLabel = (p: { county: string; customLocation?: string }) => p.customLocation?.trim() || `${p.county} County, GA`;
 export const countySlug = (n: string) => `${n.toLowerCase()}-county`;
-export const SITE = (import.meta.env.SITE as string) || 'https://kcc-site.workers.dev';
+export const SITE = (import.meta.env.SITE as string) || 'https://kccgradingseptic.com';
 export const TURNSTILE_SITEKEY = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '1x00000000000000000000AA'; // Cloudflare test key until real one is set
 
 export function localBusinessJsonLd(settings: any) {

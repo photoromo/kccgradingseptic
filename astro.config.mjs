@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Set SITE_URL in CI once the domain is attached. Until then the workers.dev preview is used.
-const site = process.env.SITE_URL || 'https://kcc-site.workers.dev';
+const site = process.env.SITE_URL || 'https://kccgradingseptic.com';
 
 export default defineConfig({
   site,

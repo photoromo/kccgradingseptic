@@ -3,6 +3,7 @@
   "name": "kcc-site",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "kccgradingseptic.com", "custom_domain": true }, { "pattern": "www.kccgradingseptic.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -16,11 +17,11 @@
     "GITHUB_REPO": "photoromo/kccgradingseptic",
     "TURNSTILE_SITEKEY": "REPLACE_ME",
     "LEAD_TO_EMAIL": "KCCgradingseptic@gmail.com",
-    "LEAD_FROM_EMAIL": "estimates@REPLACE_DOMAIN",
-    "INVOICE_FROM_EMAIL": "invoices@REPLACE_DOMAIN",
+    "LEAD_FROM_EMAIL": "estimates@kccgradingseptic.com",
+    "INVOICE_FROM_EMAIL": "invoices@kccgradingseptic.com",
     "INVOICE_BCC_EMAIL": "KCCgradingseptic@gmail.com",
-    "STUDIO_URL": "https://kcc-studio.REPLACE_ACCOUNT.workers.dev",
-    "SITE_URL": "https://kcc-site.workers.dev"
+    "STUDIO_URL": "https://studio.kccgradingseptic.com",
+    "SITE_URL": "https://kccgradingseptic.com"
   },
   "send_email": [{ "name": "LEAD_EMAIL", "destination_address": "KCCgradingseptic@gmail.com" }]
 }
