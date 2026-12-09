@@ -1,7 +1,7 @@
 ---
 import { countyNames, SITE } from '../lib/site';
 const { id = 'estimate' } = Astro.props;
-const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '613abe7a-cf63-4e2f-a71c-1637cd1941b1';
 ---
 <form id={id} method="post" action="https://api.web3forms.com/submit" class="grid gap-4 text-left" novalidate>
   <input type="hidden" name="access_key" value={key} />
