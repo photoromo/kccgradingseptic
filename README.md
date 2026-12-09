@@ -1,6 +1,6 @@
 # KCC Grading and Septic website
 
-Astro static site + one Cloudflare Worker (`worker/`) + Sanity Studio (`studio/`). See `OWNER-GUIDE.md` for Adam's instructions and `LAUNCH.md` for the setup checklist.
+Astro static site on Cloudflare + Sanity Studio (`studio/`), no server code. See `OWNER-GUIDE.md` for Adam's instructions and `LAUNCH.md` for the setup checklist.
 
 ```bash
 npm install --legacy-peer-deps

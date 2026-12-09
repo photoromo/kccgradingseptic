@@ -1,9 +1,13 @@
 ---
-import { countyNames, TURNSTILE_SITEKEY } from '../lib/site';
+import { countyNames, SITE } from '../lib/site';
 const { id = 'estimate' } = Astro.props;
-const apiBase = import.meta.env.PUBLIC_API_BASE || '';
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
 ---
-<form id={id} method="post" action={`${apiBase}/api/estimate`} enctype="multipart/form-data" class="grid gap-4 text-left" novalidate>
+<form id={id} method="post" action="https://api.web3forms.com/submit" class="grid gap-4 text-left" novalidate>
+  <input type="hidden" name="access_key" value={key} />
+  <input type="hidden" name="subject" value="New estimate request from the website" />
+  <input type="hidden" name="from_name" value="KCC Grading and Septic website" />
+  <input type="hidden" name="redirect" value={`${SITE}/thank-you`} />
   <div class="grid md:grid-cols-2 gap-4">
     <div><label class="lbl" for={`${id}-name`}>Name *</label><input class="field" id={`${id}-name`} name="name" required autocomplete="name" /></div>
     <div><label class="lbl" for={`${id}-phone`}>Phone *</label><input class="field" id={`${id}-phone`} name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></div>
@@ -17,19 +21,14 @@ const apiBase = import.meta.env.PUBLIC_API_BASE || '';
   <div><label class="lbl" for={`${id}-service`}>Service</label>
     <select class="field" id={`${id}-service`} name="service"><option>Septic systems</option><option>Site work</option><option>Land care</option><option>Not sure</option></select></div>
   <div><label class="lbl" for={`${id}-notes`}>Notes</label><textarea class="field" id={`${id}-notes`} name="notes" rows="4"></textarea></div>
-  <div><label class="lbl" for={`${id}-photos`}>Photos of the site (up to 3)</label><input class="field" id={`${id}-photos`} name="photos" type="file" accept="image/*" multiple /></div>
-  <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-  <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-theme="dark"></div>
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <button type="submit" class="btn btn-primary w-full md:w-auto">Get a free estimate</button>
   <p class="text-sm text-chrome" data-status role="status"></p>
 </form>
-<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
-  document.querySelectorAll<HTMLFormElement>('form[action$="/api/estimate"]').forEach((f) => {
+  document.querySelectorAll<HTMLFormElement>('form[action$="/submit"]').forEach((f) => {
     f.addEventListener('submit', (e) => {
-      const files = (f.querySelector('input[type=file]') as HTMLInputElement).files;
       const status = f.querySelector('[data-status]')!;
-      if (files && files.length > 3) { e.preventDefault(); status.textContent = 'Please choose up to 3 photos.'; return; }
       if (!(f.querySelector('[name=name]') as HTMLInputElement).value.trim() || !(f.querySelector('[name=phone]') as HTMLInputElement).value.trim()) { e.preventDefault(); status.textContent = 'Name and phone are required.'; return; }
       status.textContent = 'Sending...';
     });

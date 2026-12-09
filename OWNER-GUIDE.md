@@ -1,6 +1,6 @@
 # Owner guide (Adam)
 
-Log in at **studio.yourdomain.com** (the studio address, filled in at launch) from your phone or computer. Menu: Projects, Reviews, Leads, Services, Counties, Site settings. The "How do I" tab has these same steps.
+Log in at **studio.yourdomain.com** (the studio address, filled in at launch) from your phone or computer. Menu: Projects, Reviews, Invoices, Services, Counties, Site settings. The "How do I" tab has these same steps.
 Every time you tap **Publish**, the site rebuilds and updates in about 2 minutes. You cannot break the layout from the studio.
 
 ## Add a project
@@ -15,8 +15,10 @@ Site settings, replace **Hero photo**, drag the circle to the part of the photo 
 ## Hide or show a review
 Reviews, open one, set **Status** to Hidden or Showing, Publish. New 4 and 5 star reviews go live on their own. 1 to 3 star reviews stay Hidden until you show them. Never edit review text.
 
-## Update a lead
-Leads, open one, change **Status** (New, Contacted, Quoted, Won, Lost), Publish. Each estimate form also emails you.
 
-## Photo inbox
-Photos from your Google Business Profile land in Photo inbox as New. Add the good ones to a project, then mark them Used.
+
+## Estimate requests
+Each estimate form arrives as an email to KCCgradingseptic@gmail.com. Reply to it or call the customer.
+
+## Invoices
+Invoices, tap +, fill in the customer and line items, then open the Invoice tab to download a PDF or picture, or tap Share or email.

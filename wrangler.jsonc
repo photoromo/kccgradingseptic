@@ -1,27 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kcc-site",
-  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "routes": [{ "pattern": "kccgradingseptic.com", "custom_domain": true }, { "pattern": "www.kccgradingseptic.com", "custom_domain": true }],
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
-  },
-  "triggers": { "crons": ["0 11 * * *"] },
-  "vars": {
-    "SANITY_PROJECT_ID": "REPLACE_ME",
-    "SANITY_DATASET": "production",
-    "GITHUB_REPO": "photoromo/kccgradingseptic",
-    "TURNSTILE_SITEKEY": "REPLACE_ME",
-    "LEAD_TO_EMAIL": "KCCgradingseptic@gmail.com",
-    "LEAD_FROM_EMAIL": "estimates@kccgradingseptic.com",
-    "INVOICE_FROM_EMAIL": "invoices@kccgradingseptic.com",
-    "INVOICE_BCC_EMAIL": "KCCgradingseptic@gmail.com",
-    "STUDIO_URL": "https://studio.kccgradingseptic.com",
-    "SITE_URL": "https://kccgradingseptic.com"
-  },
-  "send_email": [{ "name": "LEAD_EMAIL", "destination_address": "KCCgradingseptic@gmail.com" }]
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }

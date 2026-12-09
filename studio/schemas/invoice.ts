@@ -52,10 +52,6 @@ export default defineType({
     defineField({ name: 'amountPaid', title: 'Already paid / deposit ($)', type: 'number' }),
     defineField({ name: 'notes', title: 'Notes to customer', type: 'text', rows: 3 }),
     defineField({ name: 'paymentInstructions', type: 'text', rows: 3, initialValue: 'Make checks payable to KCC Grading and Septic LLC. Thank you for your business!' }),
-    defineField({ name: 'emailedAt', title: 'Last emailed', type: 'datetime', readOnly: true }),
-    defineField({ name: 'emailError', type: 'string', readOnly: true }),
-    defineField({ name: 'pdf', type: 'file', hidden: true }),
-    defineField({ name: 'sendRequest', type: 'object', hidden: true, fields: [defineField({ name: 'requestedAt', type: 'datetime' }), defineField({ name: 'to', type: 'string' }), defineField({ name: 'message', type: 'text' })] }),
   ],
   orderings: [{ title: 'Newest first', name: 'num', by: [{ field: 'number', direction: 'desc' }] }],
   preview: {

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Button, Card, Flex, Stack, Text, TextArea, TextInput, Box } from '@sanity/ui';
+import { Button, Card, Flex, Stack, Text, Box } from '@sanity/ui';
 import { useClient } from 'sanity';
 import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
@@ -69,8 +69,6 @@ export function InvoiceView(props: any) {
   const node = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState('');
-  const [to, setTo] = useState<string | null>(null);
-  const [note, setNote] = useState('');
   const name = `${invoiceNo(d.number)}-${(d.customerName ?? 'customer').replace(/[^a-z0-9]+/gi, '-')}`;
 
   const png = async () => toPng(node.current!, { pixelRatio: 2, backgroundColor: '#fff', cacheBust: true });
@@ -86,12 +84,24 @@ export function InvoiceView(props: any) {
 
   const dlPdf = run('pdf', async () => save(await pdfBlob(), name + '.pdf'));
   const dlPng = run('png', async () => save(await (await fetch(await png())).blob(), name + '.png'));
-  const email = run('email', async () => {
-    const addr = (to ?? d.customerEmail ?? '').trim();
-    if (!addr) throw new Error('Enter the customer email first.');
-    const asset = await client.assets.upload('file', await pdfBlob(), { filename: name + '.pdf', contentType: 'application/pdf' });
-    await client.patch(d._id).set({ pdf: { _type: 'file', asset: { _type: 'reference', _ref: asset._id } }, emailError: '', sendRequest: { _type: 'object', requestedAt: new Date().toISOString(), to: addr, message: note } }).commit();
-    setMsg(`Sending to ${addr}. The "Last emailed" time on the Details tab updates when it goes out (about a minute).`);
+  // On a phone this opens the share sheet (Mail, Messages, etc.) with the PDF attached. On a computer it downloads the PDF and opens a ready to send email.
+  const share = run('share', async () => {
+    const blob = await pdfBlob();
+    const file = new File([blob], name + '.pdf', { type: 'application/pdf' });
+    const subject = `Invoice ${invoiceNo(d.number)} from KCC Grading and Septic`;
+    const text = `Hi ${d.customerName ?? ''},
+
+Your invoice ${invoiceNo(d.number)} is attached. Amount due: ${money(totals(d).due)}.
+
+Thank you,
+Adam Patterson
+KCC Grading and Septic LLC
+706-391-5814`;
+    const nav: any = navigator;
+    if (nav.canShare?.({ files: [file] })) { try { await nav.share({ files: [file], title: subject, text }); } catch { /* cancelled */ } return; }
+    save(blob, name + '.pdf');
+    window.location.href = `mailto:${encodeURIComponent(d.customerEmail ?? '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    setMsg('The PDF downloaded. Attach it to the email that just opened.');
   });
 
   if (!d._id) return <Box padding={4}><Text>Save the invoice first.</Text></Box>;
@@ -104,13 +114,8 @@ export function InvoiceView(props: any) {
               <Button text="Download PDF" tone="primary" onClick={dlPdf} disabled={!!busy} loading={busy === 'pdf'} />
               <Button text="Download picture (PNG)" onClick={dlPng} disabled={!!busy} loading={busy === 'png'} />
             </Flex>
-            <Text size={1} muted>Email the invoice as a PDF</Text>
-            <TextInput placeholder="customer@email.com" value={to ?? d.customerEmail ?? ''} onChange={(e) => setTo(e.currentTarget.value)} />
-            <TextArea rows={2} placeholder="Optional message to include in the email" value={note} onChange={(e) => setNote(e.currentTarget.value)} />
-            <Flex><Button text="Email invoice" tone="positive" onClick={email} disabled={!!busy} loading={busy === 'email'} /></Flex>
+            <Flex gap={2} wrap="wrap"><Button text="Share or email" tone="positive" onClick={share} disabled={!!busy} loading={busy === 'share'} /></Flex>
             {msg && <Text size={1}>{msg}</Text>}
-            {d.emailedAt && <Text size={1} muted>Last emailed {new Date(d.emailedAt).toLocaleString()}</Text>}
-            {d.emailError && <Text size={1} style={{ color: '#b00020' }}>Last email failed: {d.emailError}</Text>}
           </Stack>
         </Card>
         <div style={{ overflowX: 'auto' }}><Paper d={d} node={node} /></div>
