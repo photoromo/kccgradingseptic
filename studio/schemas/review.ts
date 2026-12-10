@@ -4,10 +4,10 @@ export default defineType({
   fields: [
     defineField({ name: 'status', type: 'string', options: { list: ['New', 'Showing', 'Hidden'], layout: 'radio' }, initialValue: 'Showing', validation: (r) => r.required() }),
     defineField({ name: 'pinned', type: 'boolean', initialValue: false, description: 'Pinned reviews show first.' }),
-    defineField({ name: 'source', type: 'string', options: { list: ['Direct', 'Google'], layout: 'radio' }, initialValue: 'Direct', description: 'Direct = a testimonial a customer gave you. Google = synced from Google.' }),
+    defineField({ name: 'source', type: 'string', options: { list: ['Direct', 'Google'], layout: 'radio' }, initialValue: 'Direct', description: 'Direct = a testimonial a customer gave you by text, email or in person. Google = copied from your Google reviews.' }),
     defineField({ name: 'project', type: 'reference', to: [{ type: 'project' }], description: 'Optional. Links the testimonial to a project.' }),
     defineField({ name: 'photo', title: 'Job photo (optional)', type: 'image', options: { hotspot: true } }),
-    defineField({ name: 'googleId', title: 'Google review id', type: 'string', readOnly: true, description: 'Filled by the sync. Leave blank for reviews you paste by hand.' }),
+    defineField({ name: 'googleId', title: 'Google review id', type: 'string', readOnly: true, hidden: ({ value }) => !value }),
     defineField({ name: 'authorName', type: 'string', validation: (r) => r.required() }),
     defineField({ name: 'authorPhotoUrl', type: 'url' }),
     defineField({ name: 'stars', type: 'number', description: 'Leave blank for a testimonial without stars.', validation: (r) => r.integer().min(1).max(5) }),

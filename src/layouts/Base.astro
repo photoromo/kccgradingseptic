@@ -57,6 +57,7 @@ const schemas = [localBusinessJsonLd(settings), ...jsonLd];
         <p><a href={`tel:${PHONE_TEL}`} class="font-display text-2xl text-accent">{PHONE_DISPLAY}</a></p>
         <p class="mt-1"><a href={`mailto:${EMAIL}`} class="text-chrome underline">{EMAIL}</a></p>
         {settings.facebook && <p class="mt-1"><a href={settings.facebook} rel="noopener" class="text-chrome underline">Facebook</a></p>}
+        {settings.googleProfile && <p class="mt-1"><a href={settings.googleProfile} rel="noopener" class="text-chrome underline">Google reviews</a></p>}
         {settings.hours && <p class="mt-4 text-chrome text-sm">{settings.hours}</p>}
       </div>
       <div>

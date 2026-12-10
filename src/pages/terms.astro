@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getSettings } from '../lib/sanity';
+const s = await getSettings();
 ---
 <Base title="Terms of Use | KCC Grading and Septic" description="Terms for using the KCC Grading and Septic website, including estimates, photos and project information shown on the site.">
-  <section class="max-w-3xl mx-auto px-4 py-14 prose-kcc"><h1 class="text-4xl section-heading mb-6">Terms of Use</h1><p>This website is provided by KCC Grading and Septic LLC for general information. Estimates are free and are not a contract. Pricing and scheduling are confirmed in writing before work starts.</p><p>Reviews shown on this site are a selection of Google reviews chosen by the business. Read all reviews on our Google Business Profile.</p><p>Project photos show past work and results vary by site conditions.</p></section>
+  <section class="max-w-3xl mx-auto px-4 py-14 prose-kcc"><h1 class="text-4xl section-heading mb-6">Terms of Use</h1><p>This website is provided by KCC Grading and Septic LLC for general information. Estimates are free and are not a contract. Pricing and scheduling are confirmed in writing before work starts.</p><p>Reviews shown on this site are testimonials from customers, selected by the business.{s.googleProfile && <> Read all reviews on our <a href={s.googleProfile} rel="noopener">Google Business Profile</a>.</>}</p><p>Project photos show past work and results vary by site conditions.</p></section>
 </Base>
