@@ -1,6 +1,7 @@
 import { createClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
 import * as seed from '../data/seed';
+import { serviceMedia, serviceId } from '../data/serviceMedia';
 import type { County, ServiceGroup, Project, Review } from '../data/seed';
 
 const projectId = import.meta.env.SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID;
@@ -35,9 +36,17 @@ export async function getSettings() {
   if (!s) return seed.siteSettings;
   return { ...seed.siteSettings, ...Object.fromEntries(Object.entries(s).filter(([, v]) => v != null && v !== '')), heroImage: s.heroImage ?? null, aboutImage: s.aboutImage ?? null };
 }
-export async function getServices(): Promise<(ServiceGroup & { photos?: any[] })[]> {
-  const r: any[] = await q(`*[_type=="serviceGroup"]|order(order asc){name,"slug":slug.current,icon,shortLine,longDescription,services,photos,faqs}`, []);
-  return r.length ? r : seed.serviceGroups;
+export interface Tile { name: string; id: string; blurb: string; photo: string | null; alt: string; }
+export async function getServices(): Promise<(ServiceGroup & { tiles: Tile[] })[]> {
+  const r: any[] = await q(`*[_type=="serviceGroup"]|order(order asc){name,"slug":slug.current,icon,shortLine,longDescription,services,tiles,faqs}`, []);
+  const groups: any[] = r.length ? r : seed.serviceGroups;
+  return groups.map((g) => ({
+    ...g,
+    tiles: (g.tiles?.length ? g.tiles : (g.services ?? []).map((n: string) => ({ name: n, ...serviceMedia[n], photo: serviceMedia[n]?.photo }))).map((t: any): Tile => ({
+      name: t.name, id: serviceId(t.name), blurb: t.blurb ?? '', alt: t.photo?.alt ?? t.alt ?? t.name,
+      photo: typeof t.photo === 'string' ? t.photo : t.photo ? img(t.photo, 640, 480) : null,
+    })),
+  }));
 }
 export async function getCounties(): Promise<(County & { featured?: Project[] })[]> {
   const r: any[] = await q(`*[_type=="county"]|order(name asc){name,"slug":slug.current,intro,"towns":towns}`, []);

@@ -26,7 +26,7 @@ const jsonLd = [
   </div></section>
   <section class="max-w-6xl mx-auto px-4 py-12">
     <SectionHeading title="What we do" />
-    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{s.services.map((x: string) => <ServiceTile name={x} href="/contact#estimate" />)}</div>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{s.tiles.map((t: any) => <ServiceTile tile={t} href="/contact#estimate" />)}</div>
   </section>
   {projects.length > 0 && <section class="bg-charcoal py-12"><div class="max-w-6xl mx-auto px-4"><SectionHeading title="Recent work" /><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">{projects.map((p: any) => <ProjectCard project={p} />)}</div></div></section>}
   {s.faqs?.length > 0 && <section class="max-w-4xl mx-auto px-4 py-12"><SectionHeading title="Questions" />
