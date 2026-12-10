@@ -10,7 +10,7 @@ const SINGLETONS = ['siteSettings'];
 export default defineConfig({
   name: 'kcc',
   title: 'KCC Grading and Septic',
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'REPLACE_ME',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'lwyp8m04',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
   plugins: [structureTool({ structure, defaultDocumentNode }), visionTool()],
   tools: [{ name: 'help', title: 'How do I', component: HelpTool }],
