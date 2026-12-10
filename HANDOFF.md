@@ -30,12 +30,12 @@ Warning: the full seed uses createOrReplace on projects, settings, reviews and s
 3. Cloudflare: delete the kcc-studio Worker and any `studio` DNS record if they exist. Sanity: delete the stale "Other" studio entry and the `https://studio.kccgradingseptic.com` CORS origin.
 4. Sanity plan: the project shows a 30 day trial of a paid plan (history retention currently 90 days). Confirm it falls back to Free without charges. Free plan details could not be read from this session (sanity.io blocked); the project has the Viewer, Editor, Contributor, Developer and Administrator roles today.
 5. From Adam: business hours (Site settings > Business hours), photo of him with a machine, real counties for sample projects (confirmed only: chicken house Franklin, well line Franklin, trash pit Banks), permission to show customers' properties and the person in the trash pit photo, more testimonials.
-6. Test on Adam's phone: add a project, make and share an invoice (after item 1), add the studio to his home screen.
+6. Test on Adam's phone: add a project, make and share an invoice, add the studio to his home screen.
 7. Check Search Console about a month after launch (around mid January 2027).
 8. Delete the `temp-edit` Sanity Editor token when the content edits are finished (kept on purpose for now; saved on the `kccgradingseptic` cloud environment).
 
 ## Gotchas
-- Use the cloud environment `kccgradingseptic` for this repo: it allows kccgradingseptic.com, cdn.sanity.io and static.cloudflareinsights.com so live checks and Lighthouse work (Chrome needs `--proxy-server=$HTTPS_PROXY`). It holds the temp-edit Sanity Editor key (see Pending 9); the Default environment holds a dead one (401).
+- Use the cloud environment `kccgradingseptic` for this repo: it allows kccgradingseptic.com, cdn.sanity.io and static.cloudflareinsights.com so live checks and Lighthouse work (Chrome needs `--proxy-server=$HTTPS_PROXY`). It holds the temp-edit Sanity Editor key (see Pending 8); the Default environment holds a dead one (401).
 - Local `npm run build` with real content: `SANITY_PROJECT_ID=lwyp8m04 SANITY_READ_TOKEN=proxy-injected` plus the Node proxy variables below. Works only while the environment holds a live Sanity key.
 - Tailwind v4: unlayered CSS beats utilities. Component classes live in `@layer components`, link color in `@layer base`.
 - Node scripts in the cloud session need `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` to reach the network.
