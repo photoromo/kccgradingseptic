@@ -10,12 +10,12 @@
     "seed": "node --experimental-strip-types seed.mjs"
   },
   "dependencies": {
-    "@sanity/ui": "^2.0.0",
+    "@sanity/ui": "^3.0.0",
     "@sanity/vision": "^4.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sanity": "^4.0.0",
-    "styled-components": "^6.1.0",
+    "styled-components": "^6.1.15",
     "jspdf": "^3.0.0",
     "html-to-image": "^1.11.0"
   },
