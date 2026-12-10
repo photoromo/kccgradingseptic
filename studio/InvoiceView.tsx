@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react';
 import { Button, Card, Flex, Stack, Text, Box } from '@sanity/ui';
 import { useClient } from 'sanity';
-import { toPng } from 'html-to-image';
-import { jsPDF } from 'jspdf';
 import { money, invoiceNo, totals } from './schemas/invoice';
 
 const PAGE_W = 816; // letter width at 96dpi
@@ -71,10 +69,11 @@ export function InvoiceView(props: any) {
   const [msg, setMsg] = useState('');
   const name = `${invoiceNo(d.number)}-${(d.customerName ?? 'customer').replace(/[^a-z0-9]+/gi, '-')}`;
 
-  const png = async () => toPng(node.current!, { pixelRatio: 2, backgroundColor: '#fff', cacheBust: true });
+  const png = async () => (await import('html-to-image')).toPng(node.current!, { pixelRatio: 2, backgroundColor: '#fff', cacheBust: true });
   const pdfBlob = async () => {
     const dataUrl = await png();
     const h = node.current!.offsetHeight;
+    const { jsPDF } = await import('jspdf');
     const pdf = new jsPDF({ unit: 'pt', format: [612, Math.max(792, (612 * h) / PAGE_W)] });
     pdf.addImage(dataUrl, 'PNG', 0, 0, 612, (612 * h) / PAGE_W);
     return pdf.output('blob') as Blob;
