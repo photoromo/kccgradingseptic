@@ -19,21 +19,27 @@ Owner of the business: Adam Patterson (not tech savvy). Everything is managed by
 ## Done this session
 Full site, studio, invoice tool, services photo tiles, static conversion, domain and deploys, Search Console sitemap submitted, speed fixes (PageSpeed mobile 98, desktop 99, other scores 100).
 
+## Done (latest sessions)
+Service tiles seeded into Sanity (ONLY=services) and editable. Old seed token gone. Heading order, titles (`pageTitle` in `src/lib/site.ts`) and descriptions fixed; project titles and stories rewritten in Sanity (titles under 40 chars, stories 126 to 155). Responsive cover on project pages. Live Lighthouse: project page mobile 98 to 99, everything else 100. Live link and JSON-LD check: 30 pages, 179 links and images, all OK. Studio no longer deploys to Cloudflare (studio/wrangler.jsonc and wrangler removed). Studio hints and soft length warnings on project title and story; Site settings fields explained; How do I tab covers service photos and reviews. Footer, Contact and Terms show the Google profile link once `googleProfile` is set in Site settings. Build reads Sanity with optional `SANITY_READ_TOKEN`, published perspective only. LISTINGS.md holds the NAP, categories and descriptions for every listing. GitHub default branch confirmed `main`. Adam has accepted his Administrator invite.
+
+Warning: the full seed uses createOrReplace on projects, settings, reviews and service groups. Never run it again.
+
 ## Pending
-(Done: service tiles seeded into Sanity with ONLY=services and confirmed live after a publish; old seed token already gone; temp-seed token deleted after use. Step 6 done: heading order fixed (/services, /projects), titles kept near 60 chars via `pageTitle` in `src/lib/site.ts`, project descriptions come from the story, responsive cover image on project pages. Live Lighthouse: project page mobile 98 to 99, desktop 100; county page 100 both; every other category 100. Warning: the full seed uses createOrReplace on projects, settings, reviews and service groups, so never run it again now that Adam edits content.)
-3. Adam's Gmail filter so estimate emails do not go to spam.
-4. Google Business Profile for Adam (a text was drafted: service area business, 11 counties, category Septic system service). When approved, add the profile link to the site.
-5. Remove the unused Cloudflare studio Worker (`studio/wrangler.jsonc`, name kcc-studio, domain studio.kccgradingseptic.com) and the stale Sanity "Other" studio entry; update docs.
-7. SEO list: reviews, consistent NAP, Bing Places, Apple Business Connect, Yelp, BBB, Chamber, fresh project posts, check Search Console after about a month.
-8. Sanity project shows a 30 day trial of a paid plan: verify the Free plan limits and that Adam's role stays available.
-9. From Adam: business hours, photo of him with a machine, real counties for sample projects (only the chicken house in Franklin, well line in Franklin and trash pit in Banks are confirmed), permission to show customers' properties and the person in the trash pit photo, more testimonials (Reviews, source Direct). Service area details were deferred by the user.
-10. Test on Adam's phone: add a project photo, make and share an invoice, add the studio to his home screen.
+1. PRIVACY, do before Adam makes a real invoice: the `production` dataset is public, and invoices (liveEdit, customer name, email, phone, address) would be readable by anyone with the project id. Fix: (a) Sanity token "site-build" with Viewer role, saved as GitHub Actions secret `SANITY_READ_TOKEN`; (b) run Build and deploy once and confirm success; (c) Sanity manage > Datasets > production > set to Private; (d) publish any small change and confirm the site still rebuilds with content.
+2. Adam's Gmail filter so estimate emails do not go to spam (steps in OWNER-GUIDE.md).
+3. Google Business Profile, then Bing, Apple, Yelp, BBB, Chamber using LISTINGS.md. Paste the Google profile link into Site settings > Google Business Profile link.
+4. Cloudflare: delete the kcc-studio Worker and any `studio` DNS record if they exist. Sanity: delete the stale "Other" studio entry and the `https://studio.kccgradingseptic.com` CORS origin.
+5. Sanity plan: the project shows a 30 day trial of a paid plan (history retention currently 90 days). Confirm it falls back to Free without charges. Free plan details could not be read from this session (sanity.io blocked); the project has the Viewer, Editor, Contributor, Developer and Administrator roles today.
+6. From Adam: business hours (Site settings > Business hours), photo of him with a machine, real counties for sample projects (confirmed only: chicken house Franklin, well line Franklin, trash pit Banks), permission to show customers' properties and the person in the trash pit photo, more testimonials.
+7. Test on Adam's phone: add a project, make and share an invoice (after item 1), add the studio to his home screen.
+8. Check Search Console about a month after launch (around mid January 2027).
+9. Delete the `temp-edit` Sanity Editor token when the content edits are finished (kept on purpose for now; saved on the `kccgradingseptic` cloud environment).
 
 ## Gotchas
-- Use the cloud environment `kccgradingseptic` for this repo: it allows kccgradingseptic.com, cdn.sanity.io and static.cloudflareinsights.com so live checks and Lighthouse work (Chrome needs `--proxy-server=$HTTPS_PROXY`). It holds no Sanity key; the Default environment still holds a dead one (401).
-- Local `npm run build` with `SANITY_PROJECT_ID` fails in the cloud session with a 401: the session proxy injects a stale deleted token. Build without it (uses seed content) or let Actions build.
+- Use the cloud environment `kccgradingseptic` for this repo: it allows kccgradingseptic.com, cdn.sanity.io and static.cloudflareinsights.com so live checks and Lighthouse work (Chrome needs `--proxy-server=$HTTPS_PROXY`). It holds the temp-edit Sanity Editor key (see Pending 9); the Default environment holds a dead one (401).
+- Local `npm run build` with real content: `SANITY_PROJECT_ID=lwyp8m04 SANITY_READ_TOKEN=proxy-injected` plus the Node proxy variables below. Works only while the environment holds a live Sanity key.
 - Tailwind v4: unlayered CSS beats utilities. Component classes live in `@layer components`, link color in `@layer base`.
 - Node scripts in the cloud session need `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` to reach the network.
 - The review preview artifact (claude.ai/artifact/TnpDN93GjBA74tMEz4HCo4) is stale; the live site replaces it.
 - Studio custom subdomain registration with Sanity looped on "Connect this studio", so hosting moved to sanity.studio.
-- Other docs in the repo: OWNER-GUIDE.md (for Adam), LAUNCH.md (setup notes, partly historical), README.md.
+- Other docs in the repo: OWNER-GUIDE.md (for Adam), LAUNCH.md (setup notes, partly historical), README.md, LISTINGS.md.
