@@ -17,7 +17,7 @@ const jsonLd = [
   ...(s.faqs?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f: any) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
 ];
 ---
-<Base title={`${s.name} in North Georgia | KCC Grading and Septic`} description={s.shortLine} jsonLd={jsonLd}>
+<Base title={`${s.name} in North Georgia | KCC Grading and Septic`} description={s.shortLine && s.shortLine.length >= 100 ? s.shortLine : `${s.shortLine ? s.shortLine.replace(/\.?$/, '.') + ' ' : ''}Serving North Georgia. Free estimates: 706-391-5814.`} jsonLd={jsonLd}>
   <nav class="bg-black border-b border-line" aria-label="Services"><div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap gap-2">{all.map((x) => <a href={`/services/${x.slug}`} class:list={['btn !min-h-[40px]', x.slug === s.slug ? 'btn-primary' : 'btn-secondary']}>{x.name}</a>)}</div></nav>
   <section class="bg-charcoal py-14"><div class="max-w-4xl mx-auto px-4">
     <h1 class="text-4xl md:text-5xl section-heading">{s.name}</h1>

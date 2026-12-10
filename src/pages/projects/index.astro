@@ -5,13 +5,14 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import { getProjects, getServices } from '../../lib/sanity';
 const [projects, services] = await Promise.all([getProjects(), getServices()]);
 ---
-<Base title="Projects | KCC Grading and Septic | North Georgia" description="Recent septic, site work and land care projects across North Georgia.">
+<Base title="Projects in North Georgia | KCC Grading and Septic" description="Recent septic installs, land clearing, grading and land care jobs across North Georgia, with photos from each site.">
   <section class="max-w-6xl mx-auto px-4 py-14">
     <SectionHeading title="Projects" as="h1" />
     <div class="flex flex-wrap gap-2 mt-6" id="filters">
       <button class="btn btn-primary !min-h-[40px]" data-f="all">All</button>
       {services.map((s) => <button class="btn btn-secondary !min-h-[40px]" data-f={s.slug}>{s.name}</button>)}
     </div>
+    <h2 class="sr-only">Project list</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
       {projects.map((p) => <div data-svc={(p.services || []).join(' ')}><ProjectCard project={p} /></div>)}
     </div>

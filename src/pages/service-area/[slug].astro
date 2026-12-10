@@ -4,7 +4,7 @@ import Button from '../../components/Button.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import EstimateForm from '../../components/EstimateForm.astro';
-import { PHONE_DISPLAY, PHONE_TEL, BUSINESS } from '../../lib/site';
+import { PHONE_DISPLAY, PHONE_TEL, BUSINESS, pageTitle } from '../../lib/site';
 import { getCounties, getProjects, getServices } from '../../lib/sanity';
 export async function getStaticPaths() {
   const [counties, projects, services] = await Promise.all([getCounties(), getProjects(), getServices()]);
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 const { c, projects, services } = Astro.props;
 const jsonLd = [{ '@context': 'https://schema.org', '@type': ['LocalBusiness', 'GeneralContractor'], name: BUSINESS, telephone: '+1-706-391-5814', areaServed: { '@type': 'AdministrativeArea', name: `${c.name} County, Georgia` } }];
 ---
-<Base title={`Septic and Grading in ${c.name} County, GA | KCC Grading and Septic`} description={`Septic installation, land clearing and grading in ${c.name} County, Georgia. Free estimates. Call ${PHONE_DISPLAY}.`} jsonLd={jsonLd}>
+<Base title={pageTitle(`${c.name} County Septic and Grading`)} description={`Septic installation, land clearing and grading in ${c.name} County, Georgia. Free estimates. Call ${PHONE_DISPLAY}.`} jsonLd={jsonLd}>
   <section class="bg-charcoal py-14"><div class="max-w-4xl mx-auto px-4">
     <h1 class="text-4xl md:text-5xl section-heading">Septic and grading in {c.name} County, GA</h1>
     <p class="mt-6 text-lg text-chrome">{c.intro}</p>
