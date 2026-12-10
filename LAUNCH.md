@@ -11,3 +11,5 @@ The site is fully static: Astro builds to `dist/`, GitHub Actions deploys it to 
 
 Invoices: Studio > Invoices > Invoice tab. Download PDF or PNG, or Share or email (phone share sheet with the PDF attached, or a prefilled email on a computer).
 Reviews from Google are not synced. Add testimonials by hand under Reviews (source Direct).
+
+UPDATE: the studio is hosted by Sanity at https://kccgradingseptic.sanity.studio (deploy-studio.yml runs `sanity deploy`). Registering the custom subdomain did not work, so the Cloudflare studio Worker is unused.
