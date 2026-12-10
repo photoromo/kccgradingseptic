@@ -5,11 +5,11 @@ Owner of the business: Adam Patterson (not tech savvy). Everything is managed by
 ## Live
 - Site: https://kccgradingseptic.com (www redirects to it, Cloudflare Redirect Rule). Static Astro 5 + Tailwind v4, deployed as Cloudflare static assets (no Worker code).
 - Studio (editor for Adam): https://kccgradingseptic.sanity.studio (hosted by Sanity). Sanity project `lwyp8m04`, org `ouzflvqjv`, dataset `production`.
-- Repo: github.com/photoromo/kccgradingseptic. Deploy branch is `main`. The working branch `claude/beautiful-cray-1wtyjo` is kept identical to main (push both). GitHub default branch should be `main` (user was asked to switch it; confirm).
+- Repo: github.com/photoromo/kccgradingseptic. Deploy branch is `main`. Working branches (`claude/beautiful-cray-1wtyjo`, later `claude/quirky-maxwell-wmpud4`) are kept identical to main. GitHub default branch should be `main` (user was asked to switch it; confirm).
 - Phone 706-391-5814, email KCCgradingseptic@gmail.com, Facebook link in footer.
 
 ## How it works
-- Content: Sanity (projects, reviews, invoices, service groups with photo tiles, counties, site settings). Build time fetch in `src/lib/sanity.ts`; falls back to `src/data/seed.ts` when `SANITY_PROJECT_ID` is unset. Service tile defaults come from `src/data/serviceMedia.ts` until `tiles` exist in Sanity.
+- Content: Sanity (projects, reviews, invoices, service groups with photo tiles, counties, site settings). Build time fetch in `src/lib/sanity.ts`; falls back to `src/data/seed.ts` when `SANITY_PROJECT_ID` is unset. Service tiles now live in Sanity (`tiles` on each service group); `src/data/serviceMedia.ts` is only the fallback.
 - Deploys (GitHub Actions): `.github/workflows/deploy.yml` builds and runs `wrangler deploy` on push to main, manual dispatch, or `repository_dispatch` `sanity-publish`. `deploy-studio.yml` runs `sanity deploy` (hosted studio) on changes under `studio/**`.
 - Publish webhook (set up): Sanity webhook POSTs to GitHub `/repos/photoromo/kccgradingseptic/dispatches` with a fine-grained GitHub token (Contents read and write, one repo) in the Authorization header. Filter `_type != "invoice"`. Token has an expiry: if publishing stops updating the site, check that first.
 - Estimate form: posts to Web3Forms (access key in `EstimateForm.astro`, public by design), emails go to Adam's Gmail. They landed in spam: fix is a Gmail filter (Never send to Spam) or contact.
@@ -20,8 +20,7 @@ Owner of the business: Adam Patterson (not tech savvy). Everything is managed by
 Full site, studio, invoice tool, services photo tiles, static conversion, domain and deploys, Search Console sitemap submitted, speed fixes (PageSpeed mobile 98, desktop 99, other scores 100).
 
 ## Pending
-1. Make service tile photos/descriptions editable in the studio: code is deployed, but needs one seed run: `ONLY=services` with a temporary Sanity Editor token (user adds it through the secure credential form, then deletes it). Run in `studio/`: `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt SANITY_PROJECT_ID=lwyp8m04 SANITY_WRITE_TOKEN=proxy-injected ONLY=services npm run seed`. Warning: full seed uses createOrReplace on projects, settings, reviews, so never run it without ONLY=services after Adam starts editing.
-2. Delete the old "seed" token in Sanity (manage > API > Tokens).
+(Done: service tiles seeded into Sanity with ONLY=services and confirmed live after a publish; old seed token already gone; temp-seed token deleted after use. Warning: the full seed uses createOrReplace on projects, settings, reviews and service groups, so never run it again now that Adam edits content.)
 3. Adam's Gmail filter so estimate emails do not go to spam.
 4. Google Business Profile for Adam (a text was drafted: service area business, 11 counties, category Septic system service). When approved, add the profile link to the site.
 5. Remove the unused Cloudflare studio Worker (`studio/wrangler.jsonc`, name kcc-studio, domain studio.kccgradingseptic.com) and the stale Sanity "Other" studio entry; update docs.
