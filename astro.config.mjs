@@ -10,5 +10,5 @@ export default defineConfig({
   output: 'static',
   integrations: [sitemap({ filter: (p) => !p.includes('/thank-you') })],
   vite: { plugins: [tailwindcss()] },
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'always' },
 });

@@ -9,15 +9,15 @@ import ReviewSlider from '../components/ReviewSlider.astro';
 import CountyMap from '../components/CountyMap.astro';
 import EstimateForm from '../components/EstimateForm.astro';
 import { PHONE_DISPLAY, PHONE_TEL, TAGLINE, countySlug } from '../lib/site';
-import { getSettings, getServices, getProjects, getReviews, img } from '../lib/sanity';
+import { getSettings, getServices, getProjects, getReviews, img, imgSet } from '../lib/sanity';
 const [s, services, allProjects, reviews] = await Promise.all([getSettings(), getServices(), getProjects(), getReviews()]);
 const featured = allProjects.filter((p) => p.featured).slice(0, 6);
-const hero = s.heroImage ? img(s.heroImage, 1600, 900) : '/images/hero-placeholder.svg';
+const heroSet = s.heroImage ? imgSet(s.heroImage, [480, 800, 1200, 1600], (w) => Math.round((w * 9) / 16)) : { src: '/images/hero-placeholder.svg', srcset: '' };
 const about = s.aboutImage ? img(s.aboutImage, 800, 800) : '/images/job-placeholder.svg';
 ---
 <Base title="Grading, Land Clearing and Septic Installation | North Georgia | KCC">
   <section class="relative isolate overflow-hidden angle-bottom">
-    <img src={hero} alt="" width="1600" height="900" fetchpriority="high" class="absolute inset-0 -z-20 w-full h-full object-cover object-[50%_75%]" />
+    <img src={heroSet.src} srcset={heroSet.srcset || undefined} sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" class="absolute inset-0 -z-20 w-full h-full object-cover object-[50%_75%]" />
     <div class="absolute inset-0 -z-10 photo-overlay"></div>
     <div class="max-w-6xl mx-auto px-4 py-16 md:py-28 pb-24 md:pb-36">
       <h1 class="text-4xl md:text-6xl max-w-3xl">{s.heroHeading}</h1>
