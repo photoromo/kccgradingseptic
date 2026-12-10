@@ -8,7 +8,9 @@ const projectId = import.meta.env.SANITY_PROJECT_ID || process.env.SANITY_PROJEC
 const dataset = import.meta.env.SANITY_DATASET || process.env.SANITY_DATASET || 'production';
 
 export const hasSanity = Boolean(projectId && projectId !== 'REPLACE_ME');
-const client = hasSanity ? createClient({ projectId, dataset, apiVersion: '2025-01-01', useCdn: false }) : null;
+// A read token lets the build read a private dataset (invoices hold customer details). Published content only, never drafts.
+const token = import.meta.env.SANITY_READ_TOKEN || process.env.SANITY_READ_TOKEN || undefined;
+const client = hasSanity ? createClient({ projectId, dataset, apiVersion: '2025-01-01', useCdn: false, token, perspective: 'published' }) : null;
 const builder = hasSanity ? imageUrlBuilder({ projectId: projectId!, dataset }) : null;
 
 /** Build a responsive Sanity CDN URL (hotspot aware, auto WebP/AVIF). */

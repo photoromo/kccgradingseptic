@@ -20,6 +20,7 @@ jobs:
         env:
           SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
           SANITY_DATASET: ${{ vars.SANITY_DATASET || 'production' }}
+          SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
           SITE_URL: ${{ vars.SITE_URL }}
           PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
       - run: npx wrangler deploy
