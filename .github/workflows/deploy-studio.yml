@@ -24,9 +24,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      # Registers the studio with Sanity. Skipped until the SANITY_DEPLOY_TOKEN secret exists.
-      - run: if [ -n "$SANITY_AUTH_TOKEN" ]; then npx sanity deploy --external --url https://studio.kccgradingseptic.com -y; else echo "no deploy token, skipping"; fi
-        continue-on-error: true
+      # Hosts the studio on Sanity (https://kccgradingseptic.sanity.studio) so it is registered automatically.
+      - run: npx sanity deploy -y
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
-          SANITY_STUDIO_APP_ID: ${{ vars.SANITY_STUDIO_APP_ID }}
