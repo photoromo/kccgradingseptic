@@ -25,6 +25,7 @@ Service tiles seeded into Sanity (ONLY=services) and editable. Old seed token go
 Warning: the full seed uses createOrReplace on projects, settings, reviews and service groups. Never run it again.
 
 ## Pending
+0. Cloudflare: SSL/TLS > Edge Certificates > turn on Always Use HTTPS. http:// currently serves the page (200) instead of redirecting, which Search Console flags as "Alternate page with proper canonical tag".
 1. Adam's Gmail filter so estimate emails do not go to spam (steps in OWNER-GUIDE.md).
 2. Google Business Profile, then Bing, Apple, Yelp, BBB, Chamber using LISTINGS.md. Paste the Google profile link into Site settings > Google Business Profile link.
 3. Cloudflare: delete the kcc-studio Worker and any `studio` DNS record if they exist. Sanity: delete the stale "Other" studio entry and the `https://studio.kccgradingseptic.com` CORS origin.
@@ -35,6 +36,7 @@ Warning: the full seed uses createOrReplace on projects, settings, reviews and s
 8. Delete the `temp-edit` Sanity Editor token when the content edits are finished (kept on purpose for now; saved on the `kccgradingseptic` cloud environment).
 
 ## Gotchas
+- Internal links must end with `/` (astro `trailingSlash: 'always'`). Cloudflare 307-redirects `/contact` to `/contact/`, and Search Console reports those as "Page with redirect".
 - Use the cloud environment `kccgradingseptic` for this repo: it allows kccgradingseptic.com, cdn.sanity.io and static.cloudflareinsights.com so live checks and Lighthouse work (Chrome needs `--proxy-server=$HTTPS_PROXY`). It holds the temp-edit Sanity Editor key (see Pending 8); the Default environment holds a dead one (401).
 - Local `npm run build` with real content: `SANITY_PROJECT_ID=lwyp8m04 SANITY_READ_TOKEN=proxy-injected` plus the Node proxy variables below. Works only while the environment holds a live Sanity key.
 - Tailwind v4: unlayered CSS beats utilities. Component classes live in `@layer components`, link color in `@layer base`.
