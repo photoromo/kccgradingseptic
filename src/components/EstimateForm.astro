@@ -7,7 +7,7 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '613abe7a-cf63-4e2f-a71c-163
   <input type="hidden" name="access_key" value={key} />
   <input type="hidden" name="subject" value="New estimate request from the website" />
   <input type="hidden" name="from_name" value="KCC Grading and Septic website" />
-  <input type="hidden" name="redirect" value={`${SITE}/thank-you`} />
+  <input type="hidden" name="redirect" value={`${SITE}/thank-you/`} />
   <div class="grid md:grid-cols-2 gap-4">
     <div><label class="lbl" for={`${id}-name`}>Name *</label><input class="field" id={`${id}-name`} name="name" required autocomplete="name" /></div>
     <div><label class="lbl" for={`${id}-phone`}>Phone *</label><input class="field" id={`${id}-phone`} name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></div>

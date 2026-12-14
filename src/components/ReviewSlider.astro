@@ -22,7 +22,7 @@ const hasGoogle = reviews.some((r: any) => r.source === 'Google');
             <blockquote class="mt-2 text-lg text-white">&ldquo;{r.text}&rdquo;</blockquote>
             <figcaption class="mt-4 text-sm font-semibold">{r.author}
               {r.date && <span class="font-normal text-chrome"> · {new Date(r.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>}
-              {r.projectSlug && <a href={`/projects/${r.projectSlug}`} class="block text-accent font-normal underline">See the job: {r.projectTitle}</a>}
+              {r.projectSlug && <a href={`/projects/${r.projectSlug}/`} class="block text-accent font-normal underline">See the job: {r.projectTitle}</a>}
               {r.url && <a href={r.url} rel="noopener" target="_blank" class="block text-accent font-normal underline">View on Google</a>}
             </figcaption>
           </div>

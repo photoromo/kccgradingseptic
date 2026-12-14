@@ -16,10 +16,10 @@ const services = await getServices();
     <div class="grid md:grid-cols-3 gap-5 mt-8">{services.map((g) => <ServiceCard {...g} />)}</div>
     {services.map((g) => (
       <div class="mt-14">
-        <div class="flex items-baseline justify-between flex-wrap gap-2"><h2 class="text-2xl md:text-3xl section-heading">{g.name}</h2><a href={`/services/${g.slug}`} class="text-accent font-semibold">About {g.name.toLowerCase()} &rarr;</a></div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">{g.tiles.map((t) => <ServiceTile tile={t} href={`/services/${g.slug}#${t.id}`} />)}</div>
+        <div class="flex items-baseline justify-between flex-wrap gap-2"><h2 class="text-2xl md:text-3xl section-heading">{g.name}</h2><a href={`/services/${g.slug}/`} class="text-accent font-semibold">About {g.name.toLowerCase()} &rarr;</a></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">{g.tiles.map((t) => <ServiceTile tile={t} href={`/services/${g.slug}/#${t.id}`} />)}</div>
       </div>
     ))}
-    <div class="mt-14 flex flex-col sm:flex-row gap-3"><Button href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</Button><Button href="/contact#estimate" variant="secondary">Get a free estimate</Button></div>
+    <div class="mt-14 flex flex-col sm:flex-row gap-3"><Button href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</Button><Button href="/contact/#estimate" variant="secondary">Get a free estimate</Button></div>
   </section>
 </Base>

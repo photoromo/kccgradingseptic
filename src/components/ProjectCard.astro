@@ -4,7 +4,7 @@ import { placeLabel } from '../lib/site';
 const { project } = Astro.props;
 const cover = project.coverImg ? imgSet(project.coverImg, [400, 600, 800], (w) => Math.round((w * 3) / 4)) : { src: project.cover || '/images/job-placeholder.svg', srcset: '' };
 ---
-<a href={`/projects/${project.slug}`} class="group block bg-steel overflow-hidden rounded">
+<a href={`/projects/${project.slug}/`} class="group block bg-steel overflow-hidden rounded">
   <div class="aspect-[4/3] overflow-hidden bg-charcoal">
     <img src={cover.src} srcset={cover.srcset || undefined} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt={`${project.title}, ${placeLabel(project)}`} width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
   </div>
