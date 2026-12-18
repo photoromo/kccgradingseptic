@@ -62,8 +62,6 @@ h1, h2, h3, h4, .font-display {
 .btn-secondary { border-color: var(--kcc-white); color: var(--kcc-white); background: transparent; }
 .btn-secondary:hover { background: rgba(255,255,255,.1); }
 
-.section-heading::after { content: ""; display: block; width: 48px; height: 4px; background: var(--kcc-accent); margin-top: .6rem; }
-.section-heading.center::after { margin-left: auto; margin-right: auto; }
 
 .service-card { background: var(--kcc-steel); border-left: 3px solid var(--kcc-accent); }
 .angle-bottom { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2vw), 0 100%); }

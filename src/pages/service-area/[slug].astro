@@ -16,7 +16,7 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': ['LocalBusiness', '
 <Base title={pageTitle(`${c.name} County Septic and Grading`)} description={`Septic installation, land clearing and grading in ${c.name} County, Georgia. Free estimates. Call ${PHONE_DISPLAY}.`} jsonLd={jsonLd}>
   <section class="bg-charcoal py-14"><div class="max-w-4xl mx-auto px-4">
     <h1 class="text-4xl md:text-5xl section-heading">Septic and grading in {c.name} County, GA</h1>
-    <p class="mt-6 text-lg text-chrome">{c.intro}</p>
+    {(c.intro || '').split(/\n\s*\n/).map((para: string, i: number) => <p class:list={[i ? 'mt-4' : 'mt-6', 'text-lg text-chrome max-w-3xl']}>{para}</p>)}
     {c.towns?.length > 0 && <p class="mt-4"><strong>Towns we serve:</strong> <span class="text-chrome">{c.towns.join(', ')}</span></p>}
     <div class="mt-6 flex flex-col sm:flex-row gap-3"><Button href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</Button><Button href="#estimate" variant="secondary">Get a free estimate</Button></div>
   </div></section>

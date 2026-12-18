@@ -35,6 +35,7 @@ const schemas = [localBusinessJsonLd(settings), ...jsonLd];
         {nav.map(([l, h]) => <a href={h} class="hover:text-accent">{l}</a>)}
       </nav>
       <div class="flex items-center gap-2">
+        <a href="/contact/#estimate" class="hidden md:inline-flex btn btn-secondary !px-5">Free estimate</a>
         <a href={`tel:${PHONE_TEL}`} class="btn btn-primary !px-4 md:!px-5 text-lg" data-phone>{PHONE_DISPLAY}</a>
         <button id="menu-btn" class="md:hidden btn btn-secondary !px-3" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">&#9776;</button>
       </div>
