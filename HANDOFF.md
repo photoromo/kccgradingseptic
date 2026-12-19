@@ -24,6 +24,8 @@ Service tiles seeded into Sanity (ONLY=services) and editable. Old seed token go
 
 Dec 18: desktop header has a Free estimate button. De-template pass: no stock icons, heading bars, How it works row, map caption or big slogan; county intros rewritten in Sanity (2 short paragraphs each, only claims the business has made), hero heading now "Septic, grading and land clearing in North Georgia." Slogan "Built on hard work. Driven by results." is Adam's: keep it (footer, JSON-LD). Services page reuses one photo for Tree and stump removal and Storm cleanup, and shows an excavator on a trailer for Pond cleanup: real photos from Adam would help.
 
+Dec 19: Search Console 404s fixed: new /service-area/ index page (nav links to it), public/_redirects sends the old /projects/equipment-on-site-rabun-county/ and /sitemap.xml to their new addresses. If a project slug changes again, add a line to public/_redirects. /llms.txt is generated at build from Sanity (src/pages/llms.txt.ts); it states only facts the site backs up, no superlatives.
+
 Warning: the full seed uses createOrReplace on projects, settings, reviews and service groups. Never run it again.
 
 ## Pending
